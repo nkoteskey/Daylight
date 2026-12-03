@@ -56,6 +56,12 @@ describe('copy', () => {
     expect(copy.compose.strippingScope).toMatch(/EXIF and XMP/);
   });
 
+  it('says on the first screen that this is a test version', async () => {
+    mount(new FixtureBackend({ online: false }));
+    await screen.findByRole('button', { name: copy.open.paste });
+    expect(screen.getByText(copy.open.preview)).toBeInTheDocument();
+  });
+
   it('renders the transport sentences on the hiding screen and nothing forbidden on any screen', async () => {
     const backend = new FixtureBackend({ online: false });
     const { user } = mount(backend);
