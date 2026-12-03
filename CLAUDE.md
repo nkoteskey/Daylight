@@ -130,8 +130,9 @@ warning that clippy turns into an error, so document public items.
 - **iOS conflicts pre-resolve, never weaken** (`APP_STORE_CONFLICTS.md`).
   Default when ambiguous: ship on non-iOS targets and log the gap.
 - **Saorsa version bumps are reviewed changes**, never automatic
-  (`RISKS.md` #5). Re-read the pinned `x0x` crate's `docs/api-reference.md`
-  and update the skill on every bump.
+  (`RISKS.md` #5). Re-read `docs/api-reference.md` at the pinned `x0x`
+  release tag (the crate no longer ships `docs/`) and update the skill on
+  every bump.
 
 ## Anti-scope (unchanged)
 

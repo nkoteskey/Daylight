@@ -14,9 +14,11 @@ find a daemon and speak HTTP to `127.0.0.1`. The crate on crates.io is
 `x0x`; since 0.35 the whole daemon is also a library (`x0x::server::serve`).
 
 **Re-source before trusting this file.** The surface moves ~30 releases a
-quarter. The authority is the pinned crate's `docs/api-reference.md`
-(`~/.cargo/registry/src/*/x0x-<ver>/docs/`) and `docs/adr/`. Anything here
-that disagrees with the pinned version is wrong here.
+quarter. The authority is `docs/api-reference.md` and `docs/adr/` at the
+pinned release tag (`github.com/saorsa-labs/x0x`, tag `v<ver>`); the
+published crate no longer ships `docs/` (checked at 0.59.0), only
+`CHANGELOG.md`. Anything here that disagrees with the pinned version is
+wrong here.
 
 ## 1. Two postures, one config
 
@@ -70,10 +72,25 @@ let handle = x0x::server::serve(cfg).await?;  // self-update OFF in library mode
   ("Unreachable after backgrounding, only force-quit recovered").
 - **Stop subscribers before the daemon.** SSE readers and WS clients drop
   first, then `shutdown()`. Otherwise they spin reconnecting into a dead port.
-- **Version floor.** `x0x ≥ 0.41` needs `rustc ≥ 1.95` (pin the toolchain).
+- **Version floor.** Pinned `x0x =0.59.0` (`rust-version = 1.95.0`; pin the
+  toolchain) with `saorsa-pqc =0.5.2`, exactly one `saorsa-pqc` in the graph.
   `x0x` links `rusqlite`/`libsqlite3-sys` (`links = "sqlite3"`, exactly one
   version per graph) and `zip` (`links = "lzma"`; use deflate-only zip
   elsewhere). Cold `cargo check` of the daemon ≈ 2 min; a test binary ≈ 4 min.
+- **One process per data dir (≥ 0.42).** The daemon holds
+  `<data_dir>/instance.lock` and an identity-dir lock until its supervisor
+  drain finishes, so a restart in place must await `shutdown_and_wait`
+  before serving again.
+- **Named instances and `network_id` (≥ 0.46).** The `x0xd` binary refuses
+  a named instance whose config file sets no top-level `network_id`. The
+  library `serve()` path has no config file and only warns, joining the
+  production network; `tests/embedded.rs` pins that.
+- **Network defaults that changed under you.** A Leaf with global direct
+  reachability auto-promotes to Full gossip (`[network] auto_promote_public`,
+  default on since 0.58; `DaemonNetworkConfig.auto_promote_public`). Leaf
+  upload is capped at 3 Mbps by default (`max_upload_mbps`, 0.54). A Leaf
+  without `relay_service_enabled` no longer relays for others, and the seed
+  list dropped from 24 to 16 (both 0.49). `x0x::bootstrap` is gone (0.48).
 
 ## 3. Mobile lifecycle (the part that only breaks on a phone)
 
@@ -179,6 +196,8 @@ both.
   Quotas: 64 keys / 256 KiB per agent; 64 KiB per value. Never trust a
   value unverified: `daylight-x0x::directory::verify_entry` checks both
   signatures and that the enrollment's agent id equals the key prefix.
+- Deleting a key this replica does not hold answers **404** `key not found`
+  (≥ 0.49; it was 500).
 
 ## 8. Direct messages
 
@@ -187,10 +206,12 @@ both.
   recipient_ack_semantics_unavailable` = peer needs upgrading or you must
   send `require_durable_app_ack: false`; `409 idempotency_conflict` = same
   `logical_id`, different bytes, will never succeed — do not conflate the
-  two.
+  two. `409 recipient_capability_pending` / `recipient_capability_unavailable`
+  (≥ 0.49) only hit payloads that carry a durable obligation (share grants,
+  relays, offers), never ordinary DMs: nothing was sent; retry later.
 - `logical_id` (`[a-z0-9._:-]{1,128}`) makes a resend after timeout/restart
   *the same request*. Only valid on durable sends.
-- Payload cap ≈ 48 KiB (`dm::MAX_PAYLOAD_BYTES = 49_152` in 0.40); chunk
+- Payload cap ≈ 48 KiB (`dm::MAX_PAYLOAD_BYTES = 49_152`, unchanged at 0.59); chunk
   above it. Content bytes belong on Autonomi, not in DMs.
 - `404 recipient_key_unavailable`: stranger with no KEM key or card.
 

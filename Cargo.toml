@@ -38,9 +38,9 @@ daylight-civic    = { path = "crates/daylight-civic" }
 
 # Saorsa Labs stack — pinned exactly; bumps are reviewed changes, never automatic
 # (docs/northstar/RISKS.md #5).
-saorsa-pqc           = "=0.5.1"
+saorsa-pqc           = "=0.5.2"
 four-word-networking = "=2.7.0"
-x0x                  = "=0.41.1"
+x0x                  = "=0.59.0"
 
 serde       = { version = "1", features = ["derive"] }
 serde_json  = { version = "1", features = ["preserve_order"] }

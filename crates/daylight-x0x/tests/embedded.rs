@@ -103,6 +103,34 @@ async fn embedded_daemon_serves_daylight_client() {
     again.shutdown().await.unwrap();
 }
 
+/// The production shape: a named instance with no `network_id`. Since
+/// x0x 0.46 the `x0xd` binary refuses a named instance whose config file
+/// sets no top-level `network_id`; the library path has no config file,
+/// so the embedded daemon must still boot (and restart) on the prod-plane
+/// default. Offline so the test never dials the seeds.
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn named_instance_without_network_id_boots() {
+    let tmp = tempfile::tempdir().unwrap();
+    let opts = EmbeddedOptions {
+        offline: true,
+        network_id: None,
+    };
+    let daemon = EmbeddedDaemon::start_in_with("named", tmp.path(), opts.clone())
+        .await
+        .expect("named instance without network_id must boot");
+    let client = Client::new(daemon.config().clone()).unwrap();
+    assert!(client.health().await.unwrap().ok);
+    let agent_id = client.agent().await.unwrap().agent_id;
+    daemon.shutdown().await.unwrap();
+
+    let again = EmbeddedDaemon::start_in_with("named", tmp.path(), opts)
+        .await
+        .expect("restart");
+    let c2 = Client::new(again.config().clone()).unwrap();
+    assert_eq!(c2.agent().await.unwrap().agent_id, agent_id);
+    again.shutdown().await.unwrap();
+}
+
 /// The F-1 mesh substrate over one daemon: enrol this device under a
 /// reporter identity, publish the pair to the `self_keyed` directory and
 /// read it back verified, countersign a record with the device key and
