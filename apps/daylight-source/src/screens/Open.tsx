@@ -21,6 +21,8 @@ export function Open({ onPaste }: Props) {
           {copy.open.paste}
         </button>
       </div>
+      {/* Preview notice: see `copy.open.preview` for the seams it covers. */}
+      <p className="muted">{copy.open.preview}</p>
     </main>
   );
 }

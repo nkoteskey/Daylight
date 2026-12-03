@@ -26,6 +26,11 @@ export const copy = {
     need: 'You need an invite from the reporter. It is a block of text or a code.',
     scan: 'Scan an invite',
     paste: 'Paste an invite',
+    // CHOSEN (pending owner sign-off + calm-pass, preview release). Shown
+    // while the source-side seams that could expose a real source are open:
+    // S-16 (metadata stripped from JPEG/PNG only), S-18 (interim duress and
+    // delete), S-28 (sends stay on this phone). Remove when they close (F-4).
+    preview: 'This is an early test version. Please do not use it to send anything real yet.',
   },
 
   paste: {
