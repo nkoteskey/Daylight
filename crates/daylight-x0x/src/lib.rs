@@ -67,7 +67,7 @@ pub use error::{Error, Result};
 pub use events::{spawn_event_stream, AbortOnDrop, Stream};
 pub use model::{
     AgentCard, AgentInfo, AgentSignResponse, DirectMessage, DirectSendOptions, DirectSendResponse,
-    Event, GossipMessage, HealthInfo, PublishResponse, StoreSummary, StoredValue,
+    Event, GossipMessage, HealthInfo, PublishResponse, StoreSummary, StoreWriter, StoredValue,
     SubscribeResponse,
 };
 pub use notices::{

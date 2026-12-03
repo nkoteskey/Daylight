@@ -199,12 +199,29 @@ pub struct StoredValue {
     /// MIME type if the writer set one.
     #[serde(default)]
     pub content_type: Option<String>,
-    /// Writer agent id, when reported.
+    /// The daemon's writer mark (x0x 0.5x, #1094). Informational only:
+    /// Daylight verifies the signed records in the value itself.
     #[serde(default)]
-    pub writer: Option<String>,
+    pub writer: Option<StoreWriter>,
     /// Unix ms.
     #[serde(default)]
     pub updated_at: u64,
+}
+
+/// `writer` on `GET /stores/:id/:key`: `{"verified": true, "agent": <hex>,
+/// "rider": <hex or null>}` for a verified mark, else `{"verified": false}`
+/// ("writer unknown", not evidence of tampering).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize)]
+pub struct StoreWriter {
+    /// Whether the daemon verified the writer mark.
+    #[serde(default)]
+    pub verified: bool,
+    /// Writer agent id, hex, when verified.
+    #[serde(default)]
+    pub agent: Option<String>,
+    /// Sub-agent ("rider") id, hex, when one signed.
+    #[serde(default)]
+    pub rider: Option<String>,
 }
 
 impl StoredValue {
@@ -286,4 +303,33 @@ pub enum Event {
         /// The JSON.
         data: serde_json::Value,
     },
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn stored_value_reads_the_writer_mark_object() {
+        let verified: StoredValue = serde_json::from_str(
+            r#"{"ok":true,"key":"k","value":"aGk=","writer":{"verified":true,"agent":"ab","rider":null},"updated_at":1}"#,
+        )
+        .unwrap();
+        assert_eq!(
+            verified.writer,
+            Some(StoreWriter {
+                verified: true,
+                agent: Some("ab".into()),
+                rider: None
+            })
+        );
+        assert_eq!(verified.bytes().unwrap(), b"hi");
+
+        let unknown: StoredValue =
+            serde_json::from_str(r#"{"value":"aGk=","writer":{"verified":false}}"#).unwrap();
+        assert_eq!(unknown.writer, Some(StoreWriter::default()));
+
+        let absent: StoredValue = serde_json::from_str(r#"{"value":"aGk="}"#).unwrap();
+        assert_eq!(absent.writer, None);
+    }
 }
