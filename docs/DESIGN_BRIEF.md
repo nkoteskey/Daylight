@@ -1,12 +1,10 @@
-> **2026-09-04:** the Score rendering is now the *chain rule* (ADR-0006, `DESIGN_CONTRACT_SCORE.md` §"The chain rule"). Every mention of sunrise beams, the sun, the horizon or the 1100 ms rise timeline below is historical. Tokens, type, spacing and the NEVER list stand.
-
 # Design Brief
 
-> Visual identity contract. Derives from `docs/northstar/NORTH_STAR.md` (Taste section), `docs/design/daylight/project/tokens.css` (authoritative tokens), and the Claude Design handoff README at `docs/design/daylight/README.md` (which is itself directive for coding agents). Conflict resolves to NORTH_STAR + tokens.css. The Daylight Score sunrise visualization is brand-locked and on the `Do Not Touch Without Approval` list — changes require owner sign-off.
+> Visual identity contract. Derives from `docs/northstar/NORTH_STAR.md` (Taste section), `docs/design/daylight/project/tokens.css` (authoritative tokens), and the Claude Design handoff README at `docs/design/daylight/README.md` (which is itself directive for coding agents). Conflict resolves to NORTH_STAR + tokens.css. The Daylight Score's rendering, the chain rule (ADR-0006), is brand-locked and on the `Do Not Touch Without Approval` list — changes require owner sign-off.
 
 ## The single line
 
-Luminous, exact, enduring. Sunrise as the central metaphor — light revealing what was hidden.
+Luminous, exact, enduring. Daylight as the central metaphor — light revealing what was hidden.
 
 ## Tone
 
@@ -130,14 +128,14 @@ follow `docs/PLAIN_WORDS.md`.
 
 `--r-0` 0 → `--r-1` 2px → `--r-2` 4px → `--r-3` 6px. **No `--r-4+` exists.** Soft-rounded toy-like corners are out of scope. Most surfaces sit at `--r-0` or `--r-1`.
 
-## The Daylight Score sunrise visualization (BRAND-LOCKED)
+## The Daylight Score: the chain rule (BRAND-LOCKED)
 
-→ See `docs/DESIGN_CONTRACT_SCORE.md` for the contract. Summary:
+→ See `docs/DESIGN_CONTRACT_SCORE.md` §"The chain rule" for the contract (ADR-0006). Summary:
 
-- **A sunrise.** Five beams, one per pillar. Brightness reflects aggregate score.
-- **Predawn → full sunrise gradient.** Low scores read as faded predawn (dim, low contrast). High scores read as full sunrise (peak amber radiance).
-- **Single warm hue.** Amber/gold at varying saturations against deep navy. **Never traffic-light colors.**
-- **Number is secondary** to the visualization. The viz reads first; the numeral supports it.
+- **The evidence chain drawn as a rule.** Five links, one per pillar, in locked order. Each link is lit to its own pillar.
+- **Predawn haze → full amber.** A weak pillar reads as dim haze; a strong one as full amber light. A link at 0 is still visible.
+- **Single warm hue.** Amber/gold at varying luminance against deep navy. **Never traffic-light colors.**
+- **Number is secondary** to the rule. The rule reads first; the numeral (`NN / 100`, mono) supports it.
 - **Never** a meter, gauge, progress ring, or star rating.
 
 ## Iconography rules
@@ -149,36 +147,25 @@ follow `docs/PLAIN_WORDS.md`.
 
 ## Motion
 
-Subtle. Earned, not decorative. `dl-rise` (vertical scale-in), `dl-fill` (stroke-dashoffset draw), `dl-fade-in` (8px translateY fade), `dl-fill-w` (width grow from 0). Used sparingly on first render of Score viz and key transitions. Source intake flow is calmer — even fewer motion cues there.
+Subtle. Earned, not decorative. `dl-rise` (vertical scale-in), `dl-fill` (stroke-dashoffset draw), `dl-fade-in` (8px translateY fade), `dl-fill-w` (width grow from 0). Used sparingly on key transitions; the Score itself does not animate on first paint. Source intake flow is calmer — even fewer motion cues there.
 
-### Score viz animation spec (LOCKED per `daylight-final.jsx::AnimationSpec`)
+### Score motion (per `DESIGN_CONTRACT_SCORE.md` §"The chain rule")
 
-Total animation duration: **1100ms**. The sequence is locked; implementations match it exactly.
-
-| t | Step | How |
-|---|---|---|
-| 000ms | haze fades in | opacity 0 → 1, 240ms ease-out |
-| 120ms | pillar 01 — capture beam rises | scaleY 0 → 1, 800ms cubic-bezier(.2,.7,.2,1) |
-| 200ms | pillar 02 — storage | staggered +80ms each |
-| 280ms | pillar 03 — identity | (same easing) |
-| 360ms | pillar 04 — edits | (same easing) |
-| 440ms | pillar 05 — citations | (same easing) |
-| 600ms | aggregate number fades in | translateY 8 → 0, opacity 0 → 1, 600ms |
-| 1100ms | static state, animation complete | no further motion until interaction |
+The Score renders at its final state on first paint: no bloom, no rise. When a value changes, the link's opacity transitions in ≤ 400 ms.
 
 **Principles (locked):** Light arrives. It does not flicker. It does not pulse. Once present, it holds. Easing is always asymmetric — fast in, slow settle — to suggest the moment of dawn rather than mechanical motion.
 
-**Reduced motion:** skip the bloom entirely; render the final state immediately. The score is information first, motion second.
+**Reduced motion:** no transitions at all; value changes apply immediately. The score is information first, motion second.
 
 **NEVER (locked):**
 - Loop the animation.
 - Use easing functions that overshoot.
-- Animate the score number counting up (the number fades in at its final value; no count-up animation).
+- Animate the score number counting up (the number shows its final value; no count-up animation).
 - Play sound on Score render or any other product surface.
 
 ## Brand-locked behaviors (touching any of these requires owner sign-off)
 
-1. Sunrise visualization form, color treatment (warm amber/gold only), five-beam structure, "number is secondary" rule.
+1. The chain rule: visual form (five links, one per pillar), color treatment (warm amber/gold only), "number is secondary" rule.
 2. Five Daylight Score pillars: Capture Provenance / Storage Integrity / Identity Verification / Edit Integrity / Citation Density. Names, order, count locked.
 3. Single warm hue only — no traffic-light colors anywhere in the product.
 4. Source intake flow surface (calm-by-mandate).
@@ -190,12 +177,14 @@ Total animation duration: **1100ms**. The sequence is locked; implementations ma
 - `docs/design/daylight/project/tokens.css` — authoritative tokens.
 - 11 JSX component modules in the same dir (read after the shell, in import order):
   - `tweaks-panel.jsx` — provides `useTweaks`; loads first
-  - `daylight-score.jsx` — the sunrise viz (brand-locked)
+  - `daylight-score.jsx` — the withdrawn sunrise Score (history only; see below)
   - `daylight-applications.jsx` / `daylight-strata.jsx` / `daylight-pages.jsx` / `daylight-extras.jsx` / `daylight-final.jsx` / `daylight-tooling.jsx` / `daylight-trust.jsx`
   - `daylight-prototype.jsx` — shell, loaded last
+
+**The Score is the exception:** the prototype's sunrise Score (`ScoreA`, and the `ScoreB`/`ScoreC` variants) was withdrawn by ADR-0006. The Score's reference is candidate A in `docs/design/score-candidates-2026-09-04.html`, implemented in `packages/ui/src/ChainRule.tsx` and `packages/embed/src/chain-rule.ts`. Don't rebuild the sun.
 
 These prototypes are React-via-Babel-standalone for review only. Implementers recreate the visual output pixel-perfectly in whatever stack fits — Tauri 2.0 frontends and the web embed must match the prototypes.
 
 ## Drift handling
 
-`prototype-design conformance` is a pre-commit gate and a halt-on-uncertainty trigger. Drift between implementation and prototype is logged as an owner decision with rationale, or the implementation is corrected to match. Design wins on conflict unless the override is logged.
+`prototype-design conformance` is a pre-commit gate and a halt-on-uncertainty trigger. Drift between implementation and prototype is logged as an owner decision with rationale, or the implementation is corrected to match. Design wins on conflict unless the override is logged. For the Score, "design" means the chain rule (ADR-0006), not `daylight-score.jsx`.

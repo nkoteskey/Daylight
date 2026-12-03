@@ -1,12 +1,12 @@
 # DESIGN_CONTRACT — Daylight Score
 
-> Contract for the Daylight Score visualization and computation. Derives from `docs/northstar/NORTH_STAR.md` (Pillar 1 + Taste section), `docs/DESIGN_BRIEF.md`, and `docs/design/daylight/project/daylight-score.jsx` (canonical visualization). Conflict resolves to NORTH_STAR.
+> Contract for the Daylight Score visualization and computation. Derives from `docs/northstar/NORTH_STAR.md` (Pillar 1 + Taste section), `docs/DESIGN_BRIEF.md`, and ADR-0006 (the chain rule; reference: candidate A in `docs/design/score-candidates-2026-09-04.html`; implemented in `packages/ui/src/ChainRule.tsx` and `packages/embed/src/chain-rule.ts`). Conflict resolves to NORTH_STAR.
 >
 > **Halt-on-uncertainty zone.** Pillar weights and the aggregation function are TBD pending owner sign-off. Do not commit numeric weights without an ADR in `adr/`.
 
 ## The single line
 
-The Daylight Score is the evidence chain drawn as a rule: five links, each lit to its pillar. The number is secondary to the picture. (ADR-0006, owner-accepted 2026-09-04; the sunrise-beam sections further down are superseded and kept for history.)
+The Daylight Score is the evidence chain drawn as a rule: five links, each lit to its pillar. The number is secondary to the picture. (ADR-0006, owner-accepted 2026-09-04.)
 
 ## The chain rule (canonical rendering, ADR-0006)
 
@@ -22,21 +22,18 @@ Reference: candidate A in `docs/design/score-candidates-2026-09-04.html`.
 - **Copy under the rule** (tap/hover per link) states what is known: "Capture: 4 of 5 media items verified", never a verdict.
 
 
-## Brand-locked visual model (SUPERSEDED 2026-09-04 by the chain rule above; history)
+## Brand lock
 
-→ See `docs/DESIGN_BRIEF.md` for the visual identity. The sunrise model itself is on the `Do Not Touch Without Approval` list — any change to the visual form requires owner sign-off.
+The chain rule is on the North Star's `Do Not Touch Without Approval` list: any change to the visual form needs owner sign-off. Locked with it (ADR-0006):
 
-Locked:
-- **Sunrise metaphor.** Light revealing what was hidden.
-- **Five beams, one per pillar.** Order: Capture Provenance, Storage Integrity, Identity Verification, Edit Integrity, Citation Density.
-- **Warm amber/gold against deep navy.** No traffic-light colors.
-- **Predawn → full sunrise gradient.** Low aggregate score reads as faded predawn; high aggregate score reads as full sunrise. The amber pales as the score falls; it does not turn red, yellow, or green.
-- **Number is secondary.** The numeric score (0–100, integer) appears at smaller weight than the visualization, in `var(--ff-mono)` at `var(--t-h3)`.
-- **Never** a meter, gauge, progress ring, or star rating.
+- **The metaphor is daylight.** Light shed on the evidence chain; the reader sees which links are there.
+- **Warm amber on deep navy.** The amber dims toward predawn haze as a pillar falls; it never turns red, yellow or green.
+- **The number is secondary** to the rule.
+- **Never** a meter, gauge, progress ring or star rating.
 
 ## The five pillars (LOCKED)
 
-Renaming, splitting, merging, or adding requires owner sign-off (Do Not Touch list). Order is locked — it matches the beam order in the visualization.
+Renaming, splitting, merging, or adding requires owner sign-off (Do Not Touch list). Order is locked — it is the link order in the chain rule.
 
 | # | Pillar | What it measures | Primary input |
 |---|---|---|---|
@@ -89,60 +86,6 @@ This is part of the contract surface — `daylight verify` and `daylight score` 
 - **The CAPTURE rounding** ("rounded to nearest integer of 20") — does this mean a step function in 5-point increments, or rounded to nearest of {0, 20}? Prototype copy is ambiguous; **owner clarifies.**
 
 **These sub-items remain halt-on-uncertainty.** Until the owner signs off, agents implementing the score must use the prototype contract's algorithmic intent and surface specific constants as proposals for the owner before committing them.
-
-## Three score interpretations (from `daylight-score.jsx`) — SUPERSEDED, history
-
-The prototype defines three score visualizations, with **Sunrise (`ScoreA`) named as canonical**. The other two are kept as informational variants for different surface contexts (e.g., editorial dashboards) but the default consumer view is Sunrise.
-
-| ID | Name | Visual model | Where the prototype uses it |
-|---|---|---|---|
-| `ScoreA` | **Sunrise** (canonical, brand-locked) | Sun on horizon, five beams fanning at angles -32°/-16°/0°/+16°/+32°. Each beam's length and opacity scale with per-pillar value (0..10 prototype convention, equivalent to 0..20 production). | Marquee surfaces — homepage hero, social-share cards, brand-locked default for high-prominence Score display. |
-| `ScoreB` | Strata | Five stacked horizontal bars. Reuters/Bloomberg-coded. Information-dense. | **Inline on the article page** (`ArticlePageStrata`), editorial dashboards, drafting desk pre-publish checks, reader-feed compact cards. |
-| `ScoreC` | Aperture | Five concentric arcs on horizon. Architectural, layered. | Alt rendering for compact contexts where Strata's horizontal layout doesn't fit. |
-
-**Implementation contract:** the article page MUST use Strata (`ScoreB`) as the inline in-content Score card. The homepage hero MUST use Sunrise (`ScoreA`). The social-share/OG card uses Sunrise. Reader feed cards use a Strata-compact variant. The "single Score visualization" is conceptual (one underlying score model) — the rendering varies by surface.
-
-### Per-beam decoupling (Sunrise)
-
-Each of the five beams reflects its own pillar value, not just the aggregate. The pillar order in beams is canonical and matches the score-doc table above:
-
-| Beam index | Angle | Pillar |
-|---|---|---|
-| 0 | -32° | Capture Provenance |
-| 1 | -16° | Storage Integrity |
-| 2 | 0° (central) | Identity Verification |
-| 3 | +16° | Edit Integrity |
-| 4 | +32° | Citation Density |
-
-Per-beam length: `len = beamMaxLen × (0.06 + 0.94 × v)` where `v = pillar_value / 10` (prototype) or `pillar_value / 20` (production). Base nub (0.06) ensures a beam exists even at score 0 — the absence of evidence is not the same as the absence of a pillar.
-
-Per-beam opacity: `opacity = 0.08 + 0.87 × v`. Predawn dim through full bright.
-
-### Predawn-to-sunrise rendering (aggregate-modulated overlays)
-
-In addition to per-beam scaling, several surfaces (sun radius, sun core opacity, corona intensity) modulate by the aggregate. Per `daylight-score.jsx`:
-
-- Sun radial gradient opacity: `0.4 + 0.6 × aggNorm` (inner) / `0.3 + 0.5 × aggNorm` (mid)
-- Corona opacity: `0.25 × aggNorm`
-- Sun core radius: `sunR × (0.8 + 0.4 × aggNorm)`
-- Sun core opacity: `0.55 + 0.45 × aggNorm`
-
-Implementations match `daylight-score.jsx` pixel-perfectly; drift is a pre-commit gate.
-
-### Token color usage (from `tokens.css` + `daylight-score.jsx`)
-
-| Element | Dark mode | Light mode |
-|---|---|---|
-| Background | `#0A0E1A` (--bg-deep) | `#FAF7F0` (--paper) |
-| Sun core | `#FFE9B3` (--amber-pale) | `#E89A3C` (--amber) |
-| Sun mid | `#F4B860` (--amber-bright) | `#F4B860` |
-| Beams | `#F4B860` (--amber-bright) | `#C77A28` (--amber-deep) |
-| Horizon haze | `#2D2419` (--bg-haze) | `#E8C68A` |
-| Horizon line | `#3A2E1C` | `#9C7038` |
-| Pillar labels | `#6B6E7A` (--ink-faint) | `#7A7E8A` (--ink-soft) |
-| Aggregate numeral | `#E8E4D9` (--ink-cream) | `#0F1623` (--ink-deep) |
-
-Beam animation: `dl-rise 900ms` with 120ms + i*80ms stagger per beam.
 
 ## Copy guard — verifiability over verdicts
 

@@ -20,7 +20,7 @@
 
 ### Readers verifying journalism
 - **Role / context:** Anyone consuming reporting on a phone, tablet, or desktop who wants to know whether an article's evidence chain is real before they share it, cite it, or believe it. Includes citizens, students, researchers, fact-checkers, and downstream journalists.
-- **The job they hire us for:** See, in one glance, the structural verifiability of an article — without having to be a cryptographer or a journalism-school graduate. The Daylight Score visualization (sunrise) communicates aggregate verifiability; the five pillars are clickable for the curious. Reader experience is local-first, works offline, and works on 2G.
+- **The job they hire us for:** See, in one glance, the structural verifiability of an article — without having to be a cryptographer or a journalism-school graduate. The Daylight Score visualization (the chain rule) communicates aggregate verifiability; the five pillars are clickable for the curious. Reader experience is local-first, works offline, and works on 2G.
 - **What they do today (the alternative):** Trust the outlet's brand. Read the byline. Check if the photo "looks real." Search Twitter/Bluesky for cross-references. There is no machine-checkable signal of evidentiary integrity that survives the article being copy-pasted, screenshot-shared, or quoted.
 - **Quote:** "I don't have time to verify this. I want a thing on the page that tells me whether this story has receipts."
 

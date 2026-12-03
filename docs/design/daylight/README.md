@@ -1,3 +1,5 @@
+> **The Daylight Score in this bundle is withdrawn.** The sunrise Score (`ScoreA` in `daylight-score.jsx`: five beams fanning from a sun on a horizon) and its `ScoreB`/`ScoreC` variants were replaced on 2026-09-04 by the *chain rule* (ADR-0006). Build the Score from `docs/DESIGN_CONTRACT_SCORE.md` §"The chain rule"; it is implemented in `packages/ui/src/ChainRule.tsx` and `packages/embed/src/chain-rule.ts`. Everything else in this bundle (tokens, type, layouts) still applies.
+
 # CODING AGENTS: READ THIS FIRST
 
 This is a **handoff bundle** from Claude Design (claude.ai/design).
