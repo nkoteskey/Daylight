@@ -1,0 +1,326 @@
+<title>Daylight Score Candidates</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Daylight tokens (docs/design/daylight/project/tokens.css), dark-first. */
+  :root {
+    --amber-pale: #FFE9B3; --amber-bright: #F4B860; --amber: #E89A3C; --amber-deep: #C77A28; --amber-ember: #8A4A14;
+    --bg: #0A0E1A; --bg-2: #161A26; --haze: #2D2419;
+    --ink: #E8E4D9; --ink-2: #9DA0AD; --ink-3: #6B6E7A; --rule: #2A2F3C; --rule-2: #1C2030;
+    --lit-core: #FFE9B3; --lit: #F4B860; --dim: #2A2118; --dim-ink: #3A2E1C;
+    --ff-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --ff-sans: 'Inter Tight', -apple-system, 'Helvetica Neue', sans-serif;
+    --ff-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #FAF7F0; --bg-2: #F2EDE0; --haze: #E8C68A;
+      --ink: #0F1623; --ink-2: #4A4F5C; --ink-3: #7A7E8A; --rule: #DCD6C7; --rule-2: #EAE4D6;
+      --lit-core: #B86A1E; --lit: #C77A28; --dim: #EADFC6; --dim-ink: #CDBF9E;
+      color-scheme: light;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #FAF7F0; --bg-2: #F2EDE0; --haze: #E8C68A;
+    --ink: #0F1623; --ink-2: #4A4F5C; --ink-3: #7A7E8A; --rule: #DCD6C7; --rule-2: #EAE4D6;
+    --lit-core: #B86A1E; --lit: #C77A28; --dim: #EADFC6; --dim-ink: #CDBF9E;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--ff-serif); font-size: 17px; line-height: 1.55; }
+  .page { max-width: 1040px; margin: 0 auto; padding: 48px 24px 96px; }
+  h1, h2, h3 { font-weight: 400; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.05; letter-spacing: -0.01em; }
+  h2 { font-size: 30px; line-height: 1.15; }
+  h3 { font-family: var(--ff-sans); font-weight: 500; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+  p { max-width: 64ch; margin: 0; }
+  .eyebrow { font-family: var(--ff-sans); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lit); }
+  .mono { font-family: var(--ff-mono); font-variant-numeric: tabular-nums; }
+  a { color: inherit; }
+
+  header { display: grid; gap: 18px; padding-bottom: 32px; border-bottom: 1px solid var(--rule); }
+  header p { color: var(--ink-2); }
+
+  /* Controls */
+  .controls { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--rule); padding: 18px 0 16px; display: grid; gap: 12px; }
+  .controls-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+  .presets { display: flex; gap: 8px; }
+  button { font-family: var(--ff-sans); font-size: 13px; letter-spacing: 0.04em; background: transparent; color: var(--ink); border: 1px solid var(--rule); padding: 6px 12px; border-radius: 2px; cursor: pointer; }
+  button:hover, button[aria-pressed="true"] { color: var(--lit); border-color: var(--lit); }
+  button:focus-visible { outline: 2px solid var(--lit); outline-offset: 2px; }
+  .sliders { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)); gap: 12px 20px; }
+  .slider { display: grid; gap: 4px; font-family: var(--ff-sans); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .slider span { display: flex; justify-content: space-between; }
+  .slider b { font-family: var(--ff-mono); font-weight: 500; color: var(--ink); letter-spacing: 0; }
+  input[type=range] { width: 100%; accent-color: var(--lit); }
+  .agg { font-family: var(--ff-mono); color: var(--ink-2); font-size: 13px; }
+  .agg b { color: var(--ink); font-weight: 500; font-size: 18px; }
+
+  /* Candidates */
+  section.cand { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 56px 0; border-bottom: 1px solid var(--rule); }
+  .cand-head { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 28px; align-items: end; }
+  .cand-head p { color: var(--ink-2); }
+  .verdict { font-family: var(--ff-sans); font-size: 14px; color: var(--ink-2); display: grid; gap: 6px; }
+  .verdict li { list-style: none; padding-left: 14px; position: relative; }
+  .verdict li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 1px; background: var(--lit); }
+  .verdict ul { margin: 0; padding: 0; }
+  .stage { background: var(--bg-2); border: 1px solid var(--rule-2); padding: 32px; display: grid; gap: 32px; overflow-x: auto; }
+  .stage-label { font-family: var(--ff-sans); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+  .rec { display: inline-block; font-family: var(--ff-sans); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bg); background: var(--lit); padding: 3px 8px; border-radius: 2px; margin-left: 10px; vertical-align: middle; }
+
+  /* A — the chain rule */
+  .article { max-width: 640px; display: grid; gap: 14px; }
+  .article .kicker { font-family: var(--ff-sans); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
+  .article h2 { font-size: 34px; }
+  .article .byline { font-family: var(--ff-sans); font-size: 14px; color: var(--ink-2); }
+  .chain { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; }
+  .chain-links { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; height: 3px; }
+  .chain-links i { display: block; height: 100%; background: var(--dim); position: relative; border-radius: 1px; }
+  .chain-links i::after { content: ""; position: absolute; inset: 0; border-radius: 1px; background: var(--lit); opacity: var(--t); box-shadow: 0 0 calc(10px * var(--t)) rgba(244,184,96, calc(0.55 * var(--t))); }
+  .chain-num { font-family: var(--ff-mono); font-size: 14px; color: var(--ink-2); }
+  .chain-num b { font-weight: 500; color: var(--ink); }
+  .chain-labels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; font-family: var(--ff-sans); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+  .chain-labels span { color: color-mix(in oklab, var(--ink-3), var(--lit) calc(100% * var(--t))); }
+  .chain-labels span::after { content: attr(data-v); float: right; font-family: var(--ff-mono); letter-spacing: 0; color: var(--ink-3); }
+  .feed { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .card { border-top: 1px solid var(--rule); padding-top: 12px; display: grid; gap: 8px; }
+  .card h4 { margin: 0; font-weight: 400; font-size: 18px; line-height: 1.25; }
+  .card .chain-links { height: 2px; }
+  .card .chain-num { font-size: 12px; }
+  .hero-chain { display: grid; gap: 14px; }
+  .hero-chain .chain-links { height: 8px; gap: 10px; }
+  .hero-chain .chain-num { font-size: 40px; }
+  .hero-chain .chain-num small { font-size: 14px; }
+
+  /* B — exposure panes */
+  .panes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; height: 220px; max-width: 640px; }
+  .pane { position: relative; background: var(--dim); overflow: hidden; }
+  .pane::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--lit) 0%, var(--lit-core) 100%); opacity: var(--t); }
+  .pane::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(100% * var(--t)); background: linear-gradient(to top, rgba(255,233,179,0.35), transparent); mix-blend-mode: screen; }
+  .pane span { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-family: var(--ff-sans); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: color-mix(in oklab, var(--ink-3), var(--bg) calc(100% * var(--t))); mix-blend-mode: normal; }
+  .panes-num { display: flex; align-items: baseline; gap: 12px; font-family: var(--ff-mono); }
+  .panes-num b { font-size: 36px; font-weight: 400; }
+  .panes-num span { color: var(--ink-3); font-size: 13px; }
+
+  /* C — the lit words */
+  .words { display: grid; gap: 2px; font-family: var(--ff-serif); font-size: clamp(28px, 4vw, 44px); line-height: 1.1; max-width: 640px; }
+  .words span { color: color-mix(in oklab, var(--dim-ink), var(--lit-core) calc(100% * var(--t))); text-shadow: 0 0 calc(18px * var(--t)) rgba(244,184,96, calc(0.35 * var(--t))); display: flex; justify-content: space-between; align-items: baseline; }
+  .words span small { font-family: var(--ff-mono); font-size: 13px; color: var(--ink-3); text-shadow: none; }
+  .words-inline { font-family: var(--ff-sans); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+  .words-inline span { color: color-mix(in oklab, var(--dim-ink), var(--lit) calc(100% * var(--t))); }
+  .words-inline b { font-family: var(--ff-mono); font-weight: 500; color: var(--ink-2); letter-spacing: 0; }
+
+  .notes { padding: 56px 0 0; display: grid; gap: 18px; }
+  .notes ol { margin: 0; padding-left: 20px; max-width: 64ch; color: var(--ink-2); }
+  .notes li { margin-bottom: 8px; }
+  @media (prefers-reduced-motion: no-preference) { .chain-links i::after, .pane::before, .pane::after, .words span, .words-inline span { transition: opacity 400ms ease, height 400ms ease, color 400ms ease; } }
+  @media (max-width: 720px) { .cand-head { grid-template-columns: 1fr; } .sliders { grid-template-columns: repeat(2, 1fr); } .stage { padding: 20px; } }
+</style>
+
+<div class="page">
+  <header>
+    <div class="eyebrow">Daylight Score · rendering candidates · ADR-0006</div>
+    <h1>Three ways to show how much of the chain is lit</h1>
+    <p>The computation is fixed: five pillars, 0–20 each, summed to 0–100, recomputable offline by anyone. Only the picture is open. Each candidate below keeps the meaning of daylight (light revealing what was hidden), warm amber on deep navy, the number secondary — and drops the beams, the sun and the horizon. Drag the pillar values; every rendering follows. Switch grounds with the toggle.</p>
+  </header>
+
+  <div class="controls">
+    <div class="controls-row">
+      <div class="presets" role="group" aria-label="Presets">
+        <button data-preset="predawn">Predawn · 17</button>
+        <button data-preset="partial">Partial · 52</button>
+        <button data-preset="full" aria-pressed="true">Full · 91</button>
+      </div>
+      <div class="agg">aggregate <b id="agg">91</b> / 100</div>
+      <div style="flex:1"></div>
+      <button id="theme">Preview on paper</button>
+    </div>
+    <div class="sliders" id="sliders"></div>
+  </div>
+
+  <!-- A -->
+  <section class="cand" id="a">
+    <div class="cand-head">
+      <div>
+        <h3>Candidate A</h3>
+        <h2>The chain rule <span class="rec">Recommended</span></h2>
+        <p>The evidence chain is the product. Render it literally: one typographic rule under the headline, five links, each lit to its pillar. At 100 it is a continuous amber line; at 0 it is a predawn hairline you have to look for. The same rule works at three scales without changing shape.</p>
+      </div>
+      <div class="verdict"><ul>
+        <li>Reads as an instrument, not an illustration — it is a rule, the oldest typographic device on a page.</li>
+        <li>Not a meter: five independent links, no fill direction, no goal.</li>
+        <li>One primitive for headline, feed card, embed and hero.</li>
+        <li>Risk: at 2px in a dense feed the per-link difference is subtle; the mono number carries it.</li>
+      </ul></div>
+    </div>
+    <div class="stage">
+      <div>
+        <div class="stage-label">Inline, under the headline</div>
+        <div class="article" style="margin-top:14px">
+          <div class="kicker">Investigation · Uttarakhand</div>
+          <h2>The river that disappeared from the maps</h2>
+          <div class="byline">Anika Sharma · East Review · 14 September 2026</div>
+          <div class="chain"><div class="chain-links" data-r="a"></div><div class="chain-num"><b data-agg></b> / 100</div></div>
+          <div class="chain-labels" data-labels="a"></div>
+        </div>
+      </div>
+      <div>
+        <div class="stage-label">Feed cards</div>
+        <div class="feed" style="margin-top:14px">
+          <div class="card"><h4>The river that disappeared from the maps</h4><div class="chain"><div class="chain-links" data-r="a"></div><div class="chain-num"><b data-agg></b></div></div></div>
+          <div class="card"><h4>Forty-one boatmen, one channel shift</h4><div class="chain"><div class="chain-links" data-r="a2"></div><div class="chain-num"><b data-agg2></b></div></div></div>
+          <div class="card"><h4>Border Roads Organisation survey gap, 2021–26</h4><div class="chain"><div class="chain-links" data-r="a3"></div><div class="chain-num"><b data-agg3></b></div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="stage-label">Hero / share card</div>
+        <div class="hero-chain" style="margin-top:14px; max-width:640px">
+          <div class="chain-links" data-r="a"></div>
+          <div class="chain"><div class="chain-labels" data-labels="a"></div><div class="chain-num"><b data-agg></b><small> / 100</small></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section class="cand" id="b">
+    <div class="cand-head">
+      <div>
+        <h3>Candidate B</h3>
+        <h2>Exposure panes</h2>
+        <p>Five vertical panes of light, like dawn through a window: each pane's luminance is its pillar. A predawn article is five dark panes; a full one glows edge to edge. A marquee form for the homepage and share images, paired with A inline.</p>
+      </div>
+      <div class="verdict"><ul>
+        <li>Carries the daylight metaphor without drawing a sun.</li>
+        <li>Big, still, and quiet; suits a hero.</li>
+        <li>Does not scale down: below ~120px tall the panes become a bar chart.</li>
+        <li>Two renderings to maintain if adopted (B for marquee, A inline).</li>
+      </ul></div>
+    </div>
+    <div class="stage">
+      <div>
+        <div class="stage-label">Marquee</div>
+        <div style="display:grid; gap:16px; margin-top:14px; max-width:640px">
+          <div class="panes" data-r="b"></div>
+          <div class="panes-num"><b data-agg></b><span>/ 100 · Daylight Score</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section class="cand" id="c">
+    <div class="cand-head">
+      <div>
+        <h3>Candidate C</h3>
+        <h2>The lit words</h2>
+        <p>The five pillar names, set large, and light falls on them: a verified pillar is fully lit type; an unverified one is barely legible in the dark. No chart at all — the words themselves are the visualization, and they are already the vocabulary readers must learn.</p>
+      </div>
+      <div class="verdict"><ul>
+        <li>Purest form of "light revealing what was hidden"; entirely typographic.</li>
+        <li>Teaches the pillar names on every view.</li>
+        <li>Low values are, by design, hard to read — which is the point, and also an accessibility question at small sizes.</li>
+        <li>Inline form collapses to a lit label strip (below), which is close to A's labels.</li>
+      </ul></div>
+    </div>
+    <div class="stage">
+      <div>
+        <div class="stage-label">Panel</div>
+        <div class="words" data-r="c" style="margin-top:14px"></div>
+      </div>
+      <div>
+        <div class="stage-label">Inline strip</div>
+        <div class="words-inline" data-r="c2" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="notes">
+    <h3>What stays fixed regardless of the pick</h3>
+    <ol>
+      <li>Every rendering reads its five values from <code class="mono">daylight_protocol::Score</code>; no rendering has its own math.</li>
+      <li>Warm amber only. Low scores pale toward predawn; nothing ever turns red, yellow or green.</li>
+      <li>The number is set in mono, smaller than the picture, and always says "/ 100".</li>
+      <li>Every pillar is tappable to its evidence ("Capture: 4 of 5 media items verified") — copy states what is known, never a verdict.</li>
+      <li>The tokens, type scale and 4px spacing in <code class="mono">tokens.css</code> are unchanged.</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+(function () {
+  const PILLARS = ['Capture', 'Storage', 'Identity', 'Edits', 'Citations'];
+  const PRESETS = {
+    predawn: [2, 6, 3, 4, 2],
+    partial: [8, 20, 6, 14, 4],
+    full: [18, 20, 17, 20, 16],
+  };
+  // Two extra feed examples so cards differ from the live one.
+  const EXTRA = { a2: [12, 20, 9, 20, 10], a3: [0, 20, 4, 20, 7] };
+  let values = PRESETS.full.slice();
+
+  const sliders = document.getElementById('sliders');
+  PILLARS.forEach((name, i) => {
+    const lab = document.createElement('label');
+    lab.className = 'slider';
+    lab.innerHTML = `<span>${name}<b data-val="${i}">${values[i]}</b></span><input type="range" min="0" max="20" value="${values[i]}" data-i="${i}" aria-label="${name}">`;
+    sliders.appendChild(lab);
+  });
+  sliders.addEventListener('input', e => {
+    if (e.target.matches('input[type=range]')) {
+      values[+e.target.dataset.i] = +e.target.value;
+      document.querySelectorAll('[data-preset]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      render();
+    }
+  });
+  document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+    values = PRESETS[b.dataset.preset].slice();
+    document.querySelectorAll('[data-preset]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    sliders.querySelectorAll('input').forEach(inp => { inp.value = values[+inp.dataset.i]; });
+    render();
+  }));
+
+  const themeBtn = document.getElementById('theme');
+  themeBtn.addEventListener('click', () => {
+    const root = document.documentElement;
+    const cur = root.getAttribute('data-theme');
+    const dark = cur ? cur === 'dark' : !window.matchMedia('(prefers-color-scheme: light)').matches;
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    themeBtn.textContent = dark ? 'Preview on night' : 'Preview on paper';
+  });
+
+  function links(el, vals) {
+    el.innerHTML = vals.map(v => `<i style="--t:${(v / 20).toFixed(3)}"></i>`).join('');
+  }
+  function labels(el, vals) {
+    el.innerHTML = vals.map((v, i) => `<span style="--t:${(v / 20).toFixed(3)}" data-v="${v}">${PILLARS[i]}</span>`).join('');
+  }
+  function panes(el, vals) {
+    el.innerHTML = vals.map((v, i) => `<div class="pane" style="--t:${(v / 20).toFixed(3)}"><span>${PILLARS[i]}</span></div>`).join('');
+  }
+  function words(el, vals) {
+    el.innerHTML = vals.map((v, i) => `<span style="--t:${(v / 20).toFixed(3)}">${PILLARS[i] === 'Edits' ? 'Edit integrity' : PILLARS[i] === 'Capture' ? 'Capture provenance' : PILLARS[i] === 'Storage' ? 'Storage integrity' : PILLARS[i] === 'Identity' ? 'Identity verification' : 'Citation density'}<small>${v}</small></span>`).join('');
+  }
+  function wordsInline(el, vals) {
+    el.innerHTML = vals.map((v, i) => `<span style="--t:${(v / 20).toFixed(3)}">${PILLARS[i]} <b>${v}</b></span>`).join('');
+  }
+  const sum = a => a.reduce((x, y) => x + y, 0);
+
+  function render() {
+    document.getElementById('agg').textContent = sum(values);
+    document.querySelectorAll('[data-val]').forEach(b => { b.textContent = values[+b.dataset.val]; });
+    document.querySelectorAll('[data-agg]').forEach(b => { b.textContent = sum(values); });
+    document.querySelectorAll('[data-agg2]').forEach(b => { b.textContent = sum(EXTRA.a2); });
+    document.querySelectorAll('[data-agg3]').forEach(b => { b.textContent = sum(EXTRA.a3); });
+    document.querySelectorAll('[data-r="a"]').forEach(el => links(el, values));
+    document.querySelectorAll('[data-r="a2"]').forEach(el => links(el, EXTRA.a2));
+    document.querySelectorAll('[data-r="a3"]').forEach(el => links(el, EXTRA.a3));
+    document.querySelectorAll('[data-labels="a"]').forEach(el => labels(el, values));
+    document.querySelectorAll('[data-r="b"]').forEach(el => panes(el, values));
+    document.querySelectorAll('[data-r="c"]').forEach(el => words(el, values));
+    document.querySelectorAll('[data-r="c2"]').forEach(el => wordsInline(el, values));
+  }
+  render();
+})();
+</script>

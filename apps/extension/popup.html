@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daylight Verify</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Daylight Verify</h1>
+  <p class="lede">Checks run on this device. Nothing about what you view is sent anywhere.</p>
+  <label><input type="checkbox" id="enabled"> Label images on pages</label>
+  <label><input type="checkbox" id="blurDeclaredAi"> Blur images whose file says AI made them</label>
+  <label><input type="checkbox" id="showUnknown"> Also label images with no record of how they were made</label>
+  <p class="note">"No record of how it was made" means unknown, not fake: most sites strip these records. Settings last until you close the browser.</p>
+  <p class="about" id="about"></p>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

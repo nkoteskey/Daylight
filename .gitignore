@@ -1,0 +1,24 @@
+.DS_Store
+node_modules/
+target/
+dist/
+build/
+*.log
+
+# iCloud / Finder copy-collision artifacts ("Cargo 2.toml", "rust-toolchain 2.toml", etc.)
+* 2
+* 2.*
+
+# Loop runtime artifacts (regenerated each session, never committed)
+.northstar-loop.lock
+.northstar-sail.lock
+.northstar-loop-log/
+.northstar-sail-log/
+
+# Local agent-loop state and knowledge base. Kept untracked so a local loop
+# can keep running; the shared copies live in a private repository.
+.northstar-loop-state.json
+.northstar-sail-state.json
+.northstar-discovery-cache.json
+.northstar-loop-kb/
+.verifier.yaml

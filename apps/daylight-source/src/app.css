@@ -1,0 +1,319 @@
+/* Daylight source app — calm-by-mandate surface.
+ * Tokens: src/tokens.css (copied verbatim from docs/design/daylight/project/tokens.css).
+ * Rules: docs/DESIGN_CONTRACT_SOURCE_INTAKE.md §"Calm-by-mandate UX rules".
+ *  - body type at --t-h3 (22px), not --t-body
+ *  - spacing starts at --s-5; --s-6 / --s-7 between sections
+ *  - motion 1.2x the product default (240ms → ~300ms), never bouncy
+ *  - one column, reading width ≤ 680px
+ *  - no progress chrome, no timers, no traffic-light colours, no icons
+ * Readability pass (owner sign-off 2026-11-07): self-hosted fonts
+ * (src/fonts.css), the --ink-3 tone kept for rules and outlines only, a
+ * light-mode primary that is bright amber with dark ink, a sticky header,
+ * and hover colours only where a pointer can hover.
+ */
+
+:root {
+  --bg: var(--bg-deep);
+  --bg-2: var(--bg-elev);
+  --ink: var(--ink-cream);
+  --ink-2: var(--ink-muted);
+  --ink-3: var(--ink-faint);
+  --line: var(--rule);
+  --line-2: var(--rule-faint);
+  --accent: var(--amber-bright);
+  --accent-deep: var(--amber-deep);
+  --on-accent: var(--bg-deep);
+  /* The filled button. Dark: bright amber, navy ink. */
+  --primary-bg: var(--accent);
+  --primary-ink: var(--on-accent);
+  --primary-line: var(--accent);
+  --primary-hover-bg: var(--accent-deep);
+  --primary-hover-ink: var(--on-accent);
+  --primary-hover-line: var(--accent-deep);
+  --motion: 300ms;
+  --target: 56px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: var(--paper);
+    --bg-2: var(--paper-2);
+    --ink: var(--ink-deep);
+    --ink-2: var(--ink-mid);
+    --ink-3: var(--ink-soft);
+    --line: var(--rule-paper);
+    --line-2: var(--rule-paper);
+    --accent: var(--amber-deep);
+    --accent-deep: var(--amber-ember);
+    --on-accent: var(--paper);
+    /* Light: the same bright amber as dark mode, with deep ink on it, so
+     * the label reads (deep amber with paper text was too low). */
+    --primary-bg: var(--amber-bright);
+    --primary-ink: var(--ink-deep);
+    --primary-line: var(--amber-deep);
+    --primary-hover-bg: var(--amber);
+    --primary-hover-ink: var(--ink-deep);
+    --primary-hover-line: var(--amber-deep);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion: 0ms; }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--ff-body);
+  font-size: var(--t-h3);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+/* With a header, the header carries the top inset itself (it is sticky). */
+.app.has-top { padding-top: 0; }
+
+/* The header stays on screen while the page scrolls, so the exit on the
+ * flow screens is always in the same place. */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(var(--s-4) + env(safe-area-inset-top)) var(--s-5) var(--s-4);
+  border-bottom: 1px solid var(--line);
+  min-height: var(--target);
+}
+
+/* The header exit on flow screens: an outlined control, never a link. */
+.top-close {
+  appearance: none;
+  min-height: 44px;
+  padding: 6px 18px;
+  border: 1px solid var(--ink-3);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--ff-sans);
+  font-size: var(--t-body);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.top-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.wordmark {
+  font-family: var(--ff-display);
+  font-size: 20px;
+  letter-spacing: 0.005em;
+}
+
+.screen {
+  flex: 1;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: var(--s-7) var(--s-5) var(--s-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+  animation: appear var(--motion) ease-out both;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+h1, h2 {
+  font-family: var(--ff-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+h1 { font-size: var(--t-h2); line-height: 1.15; }
+h2 { font-size: var(--t-h3); line-height: 1.3; }
+
+p { margin: 0; }
+.muted { color: var(--ink-2); }
+.faint { color: var(--ink-2); } /* --ink-3 is too faint for text */
+.italic { font-style: italic; }
+.small { font-size: var(--t-body); }
+.mono { font-family: var(--ff-mono); font-size: 15px; line-height: 1.8; letter-spacing: 0.02em; text-wrap: balance; }
+/* The fingerprint: label on its own line, the four groups never split. */
+.fingerprint-label { display: block; font-family: var(--ff-sans); font-size: var(--t-body); color: var(--ink-2); letter-spacing: 0; }
+/* Channel rows: plain sentences in the reading face, like the other sentences, not mono (2026-11-07). */
+.channel-rows { display: grid; gap: var(--s-2); }
+.fingerprint-groups { white-space: nowrap; font-size: var(--t-body); color: var(--ink); }
+.center { text-align: center; }
+
+.kicker {
+  font-family: var(--ff-sans);
+  font-size: var(--t-body);
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: var(--s-3);
+}
+
+.section {
+  border-top: 1px solid var(--line);
+  padding-top: var(--s-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.stack { display: flex; flex-direction: column; gap: var(--s-4); }
+.stack-wide { display: flex; flex-direction: column; gap: var(--s-5); }
+
+.list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--s-4); }
+.list li { padding-left: var(--s-5); position: relative; }
+.list li::before {
+  content: '';
+  position: absolute; left: 0; top: 0.72em;
+  width: 8px; height: 1px; background: var(--accent);
+}
+
+/* Actions — large targets, sans labels, no motion beyond a colour change. */
+.btn {
+  appearance: none;
+  width: 100%;
+  min-height: var(--target);
+  padding: var(--s-4) var(--s-5);
+  border: 1px solid var(--accent);
+  border-radius: var(--r-2);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--ff-sans);
+  font-size: var(--t-body);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color var(--motion) ease, color var(--motion) ease;
+}
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.btn-primary { background: var(--primary-bg); color: var(--primary-ink); border-color: var(--primary-line); }
+/* A busy primary reads as plainly waiting, not as a faded amber block. */
+.btn-primary:disabled { opacity: 1; background: transparent; color: var(--ink-2); border-color: var(--line); }
+.btn-quiet { border-color: var(--line); color: var(--ink-2); }
+/* Inside a screen the quiet button is still an action you can read. */
+.screen .btn-quiet { color: var(--ink); border-color: var(--ink-3); }
+
+/* Hover only where a pointer hovers: on a phone a tap would leave the
+ * hover colour stuck on the button. */
+@media (hover: hover) {
+  .btn:hover { background: var(--bg-2); }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover-bg); color: var(--primary-hover-ink); border-color: var(--primary-hover-line); }
+  .btn-quiet:hover { color: var(--ink); }
+}
+
+.link {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: var(--s-3) 0;
+  min-height: 48px;
+  color: var(--accent);
+  font-family: var(--ff-sans);
+  font-size: var(--t-body);
+  cursor: pointer;
+  text-align: left;
+}
+.link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* Light mode: deep amber text is too low on paper; ink with an amber rule. */
+@media (prefers-color-scheme: light) {
+  .link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}
+
+/* Fields */
+label.field { display: flex; flex-direction: column; gap: var(--s-2); }
+.field-name { font-family: var(--ff-sans); font-size: var(--t-body); color: var(--ink-2); letter-spacing: 0.02em; }
+textarea, input[type='text'], input[type='password'] {
+  width: 100%;
+  min-height: var(--target);
+  padding: var(--s-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--bg-2);
+  color: var(--ink);
+  font-family: var(--ff-body);
+  font-size: var(--t-h3);
+  line-height: 1.5;
+}
+textarea { min-height: 200px; resize: vertical; }
+textarea:focus, input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+input, textarea { accent-color: var(--accent); caret-color: var(--accent); }
+::placeholder { color: var(--ink-2); opacity: 1; }
+
+/* A status line that never moves: fixed height, updated in place. */
+.status {
+  min-height: 2em;
+  color: var(--ink-2);
+  font-style: italic;
+}
+
+/* Evidence */
+.drop {
+  border: 1px dashed var(--line);
+  border-radius: var(--r-2);
+  padding: var(--s-5) var(--s-4);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.drop input[type='file'] {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.files { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--s-2); }
+.file { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-2) 0; border-bottom: 1px solid var(--line-2); }
+.file .name { font-size: var(--t-body); overflow-wrap: anywhere; }
+.file .meta { font-family: var(--ff-sans); font-size: var(--t-small); color: var(--ink-2); }
+
+/* Settings rows */
+.rows { display: flex; flex-direction: column; }
+.row {
+  appearance: none; background: none; border: 0; border-top: 1px solid var(--line);
+  padding: var(--s-5) 0; min-height: var(--target); text-align: left;
+  color: var(--ink); font-family: var(--ff-body); font-size: var(--t-h3); cursor: pointer;
+}
+.row:last-child { border-bottom: 1px solid var(--line); }
+.row:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Persistent footer: the exit is always there. */
+.foot {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: var(--s-5) var(--s-5) var(--s-6);
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}

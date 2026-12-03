@@ -1,0 +1,20 @@
+[package]
+name        = "daylight-trust"
+description = "The trust layer: evaluates one identity's five-layer attestation stack from signed records (evidence, never verdicts) and runs the public, bit-for-bit deterministic EigenTrust propagation over the endorsement graph that a client may use as an optional filter. Never an input to the Daylight Score."
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+repository.workspace   = true
+publish.workspace      = true
+
+[lints]
+workspace = true
+
+[dependencies]
+daylight-protocol = { workspace = true }
+daylight-identity = { workspace = true }
+daylight-score    = { workspace = true }
+serde             = { workspace = true }
+serde_json        = { workspace = true }
+thiserror         = { workspace = true }

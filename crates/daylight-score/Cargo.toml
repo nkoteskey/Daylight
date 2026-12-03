@@ -1,0 +1,19 @@
+[package]
+name        = "daylight-score"
+description = "Daylight Score computation: five pillars, 0..20 each, from a VerificationReport. Pure; runs in every reader and in the web embed."
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+repository.workspace   = true
+publish.workspace      = true
+
+[lints]
+workspace = true
+
+[dependencies]
+daylight-protocol = { workspace = true }
+serde             = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

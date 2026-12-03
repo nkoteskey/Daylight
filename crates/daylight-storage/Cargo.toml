@@ -1,0 +1,39 @@
+[package]
+name        = "daylight-storage"
+description = "The content-store seam: immutable put/get by content hash and a mutable pointer index, with in-memory and dev-filesystem backends now and Autonomi next. Every byte of article data goes through this crate."
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+repository.workspace   = true
+publish.workspace      = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# Real Autonomi backend (`AutonomiStore`). Off by default: the `autonomi`
+# client pulls in the full libp2p/EVM stack and adds minutes to a cold build.
+# Everything in the default build stays hermetic (MemoryStore / DevFsStore).
+autonomi = ["dep:autonomi", "dep:serde_json", "dep:zeroize", "dep:blake3"]
+
+[dependencies]
+daylight-protocol = { workspace = true }
+async-trait       = { workspace = true }
+thiserror         = { workspace = true }
+tokio             = { workspace = true }
+hex               = { workspace = true }
+
+# --- `autonomi` feature only -------------------------------------------------
+# Pinned exactly, like every other network substrate (RISKS.md #5). A
+# daemon-based design talks to Autonomi through the `antd` REST API and the
+# `ant-core` git crate; Daylight links the crates.io client directly so a
+# reader needs no daemon and a writer needs no sidecar.
+autonomi   = { version = "=0.10.2", optional = true, default-features = false }
+serde_json = { workspace = true, optional = true }
+zeroize    = { workspace = true, optional = true }
+blake3     = { workspace = true, optional = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

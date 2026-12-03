@@ -1,0 +1,35 @@
+[package]
+name        = "daylight-intake"
+description = "Dead-drop source intake (ADR-0009 option c): a source seals a submission to a reporter's identity KEM key and writes it straight to storage through a reporter-pre-allocated slot; the reporter polls. No mesh contact, no wallet, nothing left on the source device after flush and wipe. Offline queue and duress wipe included."
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+repository.workspace   = true
+publish.workspace      = true
+
+[lints]
+workspace = true
+
+[dependencies]
+daylight-protocol = { workspace = true }
+daylight-identity = { workspace = true }
+daylight-storage  = { workspace = true }
+serde             = { workspace = true }
+serde_json        = { workspace = true }
+thiserror         = { workspace = true }
+base64            = { workspace = true }
+blake3            = { workspace = true }
+hex               = { workspace = true }
+zeroize           = { workspace = true }
+getrandom         = { workspace = true }
+# Same AEAD crate and version daylight-identity's keystore uses (it is the
+# RustCrypto implementation saorsa-pqc wraps; used directly only because
+# saorsa-pqc does not re-export the key/nonce types).
+chacha20poly1305  = "0.10"
+# Constant-time equality for the duress passcode check.
+subtle            = "2"
+
+[dev-dependencies]
+tokio    = { workspace = true }
+tempfile = { workspace = true }

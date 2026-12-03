@@ -1,0 +1,39 @@
+[package]
+name        = "daylight-source"
+description = "Tauri 2 shell for the Daylight source app (ADR-0008). Mobile-first; ephemeral identity only; dead-drop transport (ADR-0009 option c) via crates/daylight-intake."
+version     = "0.1.0"
+edition     = "2021"
+rust-version = "1.95"
+license     = "Apache-2.0"
+publish     = false
+
+# Standalone workspace: the app shell is built by the Tauri CLI, not by the
+# root `cargo test --workspace` gate (which has no webkit on CI). The only
+# workspace crate it reaches is `daylight-source-core`, by path; every
+# command in src/commands.rs delegates there.
+[workspace]
+
+[features]
+default = []
+# Dead-drop slots on the real Autonomi network instead of the DevFs seam
+# (see `storage_config` in src/lib.rs).
+autonomi = ["daylight-source-core/autonomi"]
+
+[lib]
+name       = "daylight_source_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri      = { version = "2", features = [] }
+tauri-plugin-log = "2"
+log        = "0.4"
+serde      = { version = "1", features = ["derive"] }
+serde_json = "1"
+daylight-source-core = { path = "../../../crates/daylight-source-core" }
+
+[lints.rust]
+unsafe_code  = "forbid"
+missing_docs = "warn"

@@ -1,0 +1,14 @@
+{
+  "identifier": "press.daylight.app",
+  "build": {
+    "beforeBuildCommand": "pnpm --filter daylight-app build",
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420"
+  },
+  "bundle": {
+    "iOS": {
+      "minimumSystemVersion": "15.0",
+      "developmentTeam": "A96ETK5726"
+    }
+  }
+}

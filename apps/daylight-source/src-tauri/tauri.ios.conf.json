@@ -1,0 +1,15 @@
+{
+  "identifier": "press.daylight.source",
+  "build": {
+    "beforeBuildCommand": "pnpm --filter daylight-source build",
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:5178"
+  },
+  "bundle": {
+    "active": true,
+    "iOS": {
+      "minimumSystemVersion": "15.0",
+      "developmentTeam": "A96ETK5726"
+    }
+  }
+}

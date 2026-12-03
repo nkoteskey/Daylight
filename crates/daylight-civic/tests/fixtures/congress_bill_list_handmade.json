@@ -1,0 +1,36 @@
+{
+  "bills": [
+    {
+      "congress": 119,
+      "latestAction": { "actionDate": "2025-07-04", "text": "Became Public Law No: 119-21." },
+      "number": "1",
+      "originChamber": "House",
+      "originChamberCode": "H",
+      "title": "One Big Beautiful Bill Act",
+      "type": "HR",
+      "updateDate": "2025-07-08T12:00:00Z",
+      "url": "https://api.congress.gov/v3/bill/119/hr/1?format=json"
+    },
+    {
+      "congress": 119,
+      "number": "9",
+      "originChamber": "House",
+      "title": "A resolution with no action listed yet.",
+      "type": "HRES",
+      "updateDate": "2025-07-09T12:00:00Z",
+      "url": "https://api.congress.gov/v3/bill/119/hres/9?format=json"
+    },
+    {
+      "congress": 119,
+      "latestAction": { "actionDate": "2025-07-10", "text": "Read twice and referred to the Committee on Finance." },
+      "number": "5",
+      "originChamber": "Senate",
+      "originChamberCode": "S",
+      "title": "A sample Senate bill.",
+      "type": "S",
+      "updateDate": "2025-07-10T18:00:00Z",
+      "url": "https://api.congress.gov/v3/bill/119/s/5?format=json"
+    }
+  ],
+  "pagination": { "count": 3 }
+}

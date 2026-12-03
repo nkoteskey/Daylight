@@ -1,0 +1,12 @@
+[req]
+distinguished_name=dn
+prompt=no
+[dn]
+CN=Daylight Test Capture Signer (tests only)
+O=Daylight tests
+[v3_leaf]
+basicConstraints=critical,CA:FALSE
+keyUsage=critical,digitalSignature
+extendedKeyUsage=emailProtection
+subjectKeyIdentifier=hash
+authorityKeyIdentifier=keyid

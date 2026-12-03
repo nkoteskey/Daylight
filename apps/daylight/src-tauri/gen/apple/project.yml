@@ -1,0 +1,149 @@
+name: daylight-app
+options:
+  bundleIdPrefix: press.daylight.app
+  deploymentTarget:
+    iOS: "15.0"
+fileGroups: [../../src]
+configs:
+  debug: debug
+  release: release
+settingGroups:
+  app:
+    base:
+      PRODUCT_NAME: Daylight
+      PRODUCT_BUNDLE_IDENTIFIER: press.daylight.app
+      DEVELOPMENT_TEAM: A96ETK5726
+targetTemplates:
+  app:
+    type: application
+    sources:
+      - path: Sources
+    scheme:
+      environmentVariables:
+        RUST_BACKTRACE: full
+        RUST_LOG: info
+    settings:
+      groups: [app]
+targets:
+  daylight-app_iOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Assets.xcassets
+      - path: Externals
+        excludes:
+          - "**/libapp.a"
+      - path: daylight-app_iOS
+      - path: assets
+        buildPhase: resources
+        type: folder
+      - path: LaunchScreen.storyboard
+    info:
+      path: daylight-app_iOS/Info.plist
+      properties:
+        LSRequiresIPhoneOS: true
+        UILaunchStoryboardName: LaunchScreen
+        UIRequiredDeviceCapabilities: [arm64, metal]
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        CFBundleShortVersionString: 0.1.0
+        CFBundleVersion: "0.1.0"
+        # A decision, not a default: all shipped crypto is standards-body or
+        # published (FIPS 203/204, RFC 8439/9420, TLS). Inventory + counsel
+        # questions: docs/EXPORT_COMPLIANCE.md.
+        ITSAppUsesNonExemptEncryption: false
+        NSLocalNetworkUsageDescription: "Daylight talks to nearby devices on your network to exchange verified publications."
+        # "Check this" (NORTH_STAR §A11 item 4): the DaylightShare extension
+        # opens daylight://check?id=<uuid>; tao re-emits it as
+        # RunEvent::Opened (src-tauri/src/lib.rs). No deep-link plugin.
+        CFBundleURLTypes:
+          - CFBundleURLName: press.daylight.app.check
+            CFBundleURLSchemes: [daylight]
+    entitlements:
+      path: daylight-app_iOS/daylight-app_iOS.entitlements
+      properties:
+        # Shared with DaylightShare: the share inbox lives in this group's
+        # container (Shared/inbox); main.mm exports its path to Rust.
+        com.apple.security.application-groups: [group.press.daylight.app]
+    scheme:
+      environmentVariables:
+        RUST_BACKTRACE: full
+        RUST_LOG: info
+    settings:
+      base:
+        ENABLE_BITCODE: false
+        ARCHS: [arm64]
+        VALID_ARCHS: arm64 
+        LIBRARY_SEARCH_PATHS[arch=x86_64]: $(inherited) $(PROJECT_DIR)/Externals/x86_64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME) $(TOOLCHAIN_DIR)/usr/lib/swift-5.0/$(PLATFORM_NAME)
+        LIBRARY_SEARCH_PATHS[arch=arm64]: $(inherited) $(PROJECT_DIR)/Externals/arm64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME) $(TOOLCHAIN_DIR)/usr/lib/swift-5.0/$(PLATFORM_NAME)
+        ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES: true
+        EXCLUDED_ARCHS[sdk=iphoneos*]: x86_64
+      groups: [app]
+    dependencies:
+      # "Check this" share action, embedded in PlugIns/.
+      - target: DaylightShare
+        embed: true
+        codeSign: true
+      - framework: libapp.a
+        embed: false
+      - sdk: CoreGraphics.framework
+      - sdk: Metal.framework
+      - sdk: MetalKit.framework
+      - sdk: QuartzCore.framework
+      - sdk: Security.framework
+      - sdk: UIKit.framework
+      - sdk: WebKit.framework
+    preBuildScripts:
+      - script: cargo tauri ios xcode-script -v --platform ${PLATFORM_DISPLAY_NAME:?} --sdk-root ${SDKROOT:?} --framework-search-paths "${FRAMEWORK_SEARCH_PATHS:?}" --header-search-paths "${HEADER_SEARCH_PATHS:?}" --gcc-preprocessor-definitions "${GCC_PREPROCESSOR_DEFINITIONS:-}" --configuration ${CONFIGURATION:?} ${FORCE_COLOR} ${ARCHS:?}
+        name: Build Rust Code
+        basedOnDependencyAnalysis: false
+        outputFiles:
+          - $(SRCROOT)/Externals/x86_64/${CONFIGURATION}/libapp.a
+          - $(SRCROOT)/Externals/arm64/${CONFIGURATION}/libapp.a
+
+  # "Check this" (NORTH_STAR §A11 item 4). A Share Extension that copies the
+  # ORIGINAL image bytes (never a re-encoded UIImage) into the App Group
+  # inbox and opens daylight://check?id=<uuid>. No network, no analytics.
+  # Regenerate the Xcode project after editing: `xcodegen generate` here.
+  # SEAM: untested on a device (docs/ARCHITECTURE.md §7 S-44).
+  DaylightShare:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: DaylightShare
+    info:
+      path: DaylightShare/Info.plist
+      properties:
+        CFBundleDisplayName: Check with Daylight
+        CFBundleShortVersionString: 0.1.0
+        CFBundleVersion: "0.1.0"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsImageWithMaxCount: 1
+    entitlements:
+      path: DaylightShare/DaylightShare.entitlements
+      properties:
+        com.apple.security.application-groups: [group.press.daylight.app]
+    settings:
+      base:
+        PRODUCT_NAME: DaylightShare
+        PRODUCT_BUNDLE_IDENTIFIER: press.daylight.app.share
+        DEVELOPMENT_TEAM: A96ETK5726
+        SWIFT_VERSION: "5.0"
+        SKIP_INSTALL: true
+        ENABLE_BITCODE: false
+    dependencies:
+      - sdk: UIKit.framework
+      - sdk: UniformTypeIdentifiers.framework

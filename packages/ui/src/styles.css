@@ -1,0 +1,152 @@
+/* Component styles for @daylight/ui. Depends on base.css semantic variables. */
+
+/* ---------- Chain rule ---------- */
+.dl-chain { display: grid; gap: 8px; min-width: 0; }
+.dl-chain__row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; }
+.dl-chain__links { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; height: 3px; }
+.dl-chain__link {
+  display: block; position: relative; height: 100%; width: 100%;
+  background: var(--dim); border: 0; padding: 0; margin: 0; border-radius: 1px; cursor: default;
+}
+button.dl-chain__link { cursor: pointer; }
+.dl-chain__link::after {
+  content: ""; position: absolute; inset: 0; border-radius: 1px;
+  background: var(--lit); opacity: var(--t);
+  box-shadow: 0 0 calc(10px * var(--t)) rgba(var(--glow-rgb), calc(0.55 * var(--t)));
+}
+/* Enlarge the hit target without changing the drawn rule. */
+button.dl-chain__link::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; bottom: -10px; }
+button.dl-chain__link[aria-expanded="true"]::after { outline: 1px solid var(--lit); outline-offset: 3px; }
+.dl-chain__num { font-family: var(--ff-mono); font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dl-chain__num b { font-weight: 500; color: var(--ink); }
+/* Legend under the rule (owner sign-off 2026-11-07): readable names, the
+   value in words, and — in the full legend — what each pillar checks. */
+.dl-chain__labels { list-style: none; margin: 0; padding: 0; font-family: var(--ff-sans); }
+.dl-chain__labels--full { display: grid; gap: 0; }
+.dl-chain__labels--compact { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.dl-chain__entry { min-width: 0; }
+.dl-chain__labels--full .dl-chain__entry { border-top: 1px solid var(--rule-2); }
+.dl-chain__label {
+  all: unset; box-sizing: border-box; display: grid; width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 2px; align-items: baseline;
+}
+.dl-chain__labels--full .dl-chain__label { padding: 10px 0; }
+.dl-chain__labels--compact .dl-chain__label { display: inline-flex; gap: 6px; width: auto; padding: 4px 0; }
+button.dl-chain__label { cursor: pointer; }
+button.dl-chain__label:focus-visible { outline: 2px solid var(--lit); outline-offset: 2px; }
+.dl-chain__name { font-size: 15px; font-weight: 600; color: var(--ink); }
+.dl-chain__labels--compact .dl-chain__name { font-weight: 500; }
+.dl-chain__value { font-size: 15px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* The value takes the amber as its link lights; mixed toward the text-safe amber. */
+@supports (color: color-mix(in oklab, red, blue)) {
+  .dl-chain__value { color: color-mix(in oklab, var(--ink-2), var(--lit-ink) calc(100% * var(--t))); }
+}
+.dl-chain__explain { grid-column: 1 / -1; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+button.dl-chain__label[aria-expanded="true"] .dl-chain__name { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--lit); }
+@media (hover: hover) { button.dl-chain__label:hover .dl-chain__name { color: var(--lit-ink); } }
+.dl-chain__fact { font-family: var(--ff-sans); font-size: 15px; line-height: 1.5; color: var(--ink); border-left: 2px solid var(--lit); padding-left: 12px; margin: 0 0 12px; display: grid; gap: 6px; }
+.dl-chain__fact ul { margin: 0; padding-left: 18px; color: var(--ink-2); display: grid; gap: 4px; }
+
+.dl-chain--feed .dl-chain__links { height: 2px; }
+.dl-chain--feed .dl-chain__num { font-size: 14px; }
+
+.dl-chain--hero { gap: 14px; }
+.dl-chain--hero .dl-chain__links { height: 8px; gap: 10px; }
+.dl-chain--hero .dl-chain__num { font-size: 40px; }
+.dl-chain--hero .dl-chain__num b { font-weight: 400; }
+.dl-chain--hero .dl-chain__denom { font-size: 14px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dl-chain__link::after, .dl-chain__value { transition: opacity 400ms ease, color 400ms ease; }
+}
+
+/* ---------- Chips ---------- */
+.dl-chips { display: grid; gap: 8px; }
+.dl-chips__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.dl-chipwrap { position: relative; display: grid; gap: 6px; }
+.dl-chip {
+  min-height: 36px; padding: 0 var(--s-3); border-radius: var(--r-1);
+  border: 1px solid var(--rule-1); background: transparent; color: var(--ink);
+  font-family: var(--ff-sans); font-size: 15px; font-weight: 500; line-height: 1.2;
+  cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px;
+}
+.dl-chip:hover, .dl-chip[aria-expanded="true"] { color: var(--lit-ink); }
+.dl-chip--more { color: var(--ink-2); }
+.dl-chip--machine { border-style: dashed; }
+.dl-chip__tag { font-size: var(--t-small); font-weight: 400; color: var(--ink-2); }
+.dl-chip--bond { font-variant-numeric: tabular-nums; }
+.dl-chip__panel { border: 1px solid var(--rule-2); padding: 12px 14px; display: grid; gap: 6px; font-family: var(--ff-sans); font-size: 15px; line-height: 1.5; background: var(--bg-2); max-width: 46ch; }
+
+/* ---------- ID words ---------- */
+/* A four-word address behind a plain label; never bare under a name. */
+.dl-idwords { font-family: var(--ff-sans); font-size: var(--t-small); color: var(--ink-2); }
+.dl-idwords summary { cursor: pointer; width: fit-content; min-height: 32px; display: flex; align-items: center; }
+.dl-idwords summary:focus-visible { outline: 2px solid var(--lit); outline-offset: 2px; }
+.dl-idwords__body { display: grid; gap: 4px; padding: 4px 0 6px 12px; border-left: 2px solid var(--rule-1); max-width: 52ch; }
+.dl-idwords__words { font-family: var(--ff-mono); color: var(--ink); overflow-wrap: anywhere; }
+.dl-idwords__why { line-height: 1.5; }
+
+/* ---------- Track record ---------- */
+.dl-track { display: grid; gap: 10px; }
+.dl-track__list { margin: 0; display: grid; }
+/* Label and count share the first line; the linked records wrap underneath at
+   full width, so a long story title never pushes into the label (UX review D3). */
+.dl-track__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 8px 0; border-top: 1px solid var(--rule-2); align-items: baseline; }
+.dl-track__row dt { font-family: var(--ff-sans); font-size: 15px; color: var(--ink); }
+.dl-track__row dd { margin: 0; min-width: 0; }
+.dl-track__count { font-family: var(--ff-sans); font-size: 16px; color: var(--ink); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dl-track__records { grid-column: 1 / -1; }
+.dl-track__links { list-style: none; margin: 0; padding: 0; font-family: var(--ff-sans); font-size: var(--t-small); color: var(--ink-2); display: grid; gap: 4px; }
+
+/* ---------- Evidence panel ---------- */
+.dl-evidence { display: grid; gap: var(--s-6); font-size: 16px; }
+.dl-evidence__item { display: grid; gap: 12px; padding-top: 12px; border-top: 1px solid var(--rule-1); min-width: 0; }
+.dl-evidence__h { font-family: var(--ff-sans); font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--ink); display: flex; gap: 10px; align-items: baseline; }
+.dl-evidence__h .dl-evidence__n { color: var(--lit-ink); font-size: 15px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.dl-evidence__lede { font-family: var(--ff-sans); font-size: 15px; line-height: 1.5; color: var(--ink-2); margin-top: -4px; }
+.dl-evidence__byline { display: grid; gap: 8px; }
+.dl-evidence__name { font-size: 16px; }
+.dl-evidence__level { font-family: var(--ff-sans); font-size: var(--t-small); color: var(--ink-2); }
+
+.dl-history { display: grid; gap: 10px; }
+.dl-history__list { list-style: none; margin: 0; padding: 0; display: grid; }
+.dl-history__item { display: grid; gap: 6px; padding: 10px 0; border-top: 1px solid var(--rule-2); }
+.dl-history__head { display: flex; gap: 12px; align-items: baseline; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; color: inherit; }
+.dl-history__head[aria-expanded="true"] .dl-label { color: var(--lit-ink); }
+.dl-history__v { font-family: var(--ff-sans); font-size: 15px; font-weight: 600; color: var(--ink); }
+.dl-history__when { font-family: var(--ff-sans); font-size: var(--t-small); color: var(--ink-2); }
+.dl-history__note { font-size: 16px; }
+.dl-history__ref { font-size: var(--t-small); }
+.dl-diff { display: grid; gap: 2px; }
+.dl-diff__line { display: grid; grid-template-columns: 18px 1fr; gap: 8px; padding: 8px 12px; border-left: 2px solid transparent; font-size: 15px; line-height: 1.55; }
+.dl-diff__line--add { border-left-color: var(--lit); background: var(--bg-2); }
+.dl-diff__line--del { border-left-color: var(--ink-3); color: var(--ink-2); text-decoration: line-through; text-decoration-color: var(--ink-3); }
+.dl-diff__line--same { color: var(--ink-2); font-style: italic; }
+.dl-diff__tag { color: var(--ink-2); font-family: var(--ff-sans); }
+
+.dl-cites { margin: 0; padding-left: 20px; display: grid; gap: 20px; }
+.dl-cites__item { display: grid; gap: 4px; }
+.dl-cites__claim { font-size: 16px; }
+
+.dl-challenges { display: grid; gap: 12px; }
+.dl-challenges__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.dl-challenges__item { display: grid; gap: 6px; padding: 10px 0; border-top: 1px solid var(--rule-2); }
+.dl-challenges__quote { margin: 0; padding-left: 12px; border-left: 1px solid var(--rule-1); font-style: italic; }
+.dl-challenges__response { display: grid; gap: 4px; padding: 8px 12px; background: var(--bg-2); }
+
+.dl-coverage { display: grid; gap: 12px; }
+.dl-coverage__group { display: grid; gap: 6px; }
+.dl-coverage__list { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+
+.dl-tip { display: grid; gap: 12px; padding: var(--s-4); border: 1px solid var(--rule-1); }
+.dl-tip__head { display: flex; justify-content: space-between; gap: 16px; align-items: start; }
+.dl-tip__to { font-size: 16px; }
+.dl-tip__fee { color: var(--lit-ink); white-space: nowrap; }
+.dl-tip__recipients { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.dl-tip__recipients li { display: flex; justify-content: space-between; gap: 12px; }
+.dl-tip__amounts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dl-tip__default { border-color: var(--ink-2); }
+.dl-tip__custom { display: inline-flex; gap: 8px; align-items: center; }
+.dl-tip__custom .dl-input { width: 80px; padding: 6px 8px; }
+.dl-tip__actions { display: flex; gap: 12px; align-items: center; }
+.dl-tip__sent { font-size: 16px; }

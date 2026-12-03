@@ -1,0 +1,114 @@
+# Daylight CI.
+#
+# The gates a contributor runs locally (CLAUDE.md "Gates"):
+#   fmt · clippy -D warnings · workspace tests · embedded-daemon lifecycle test
+#   · pnpm typecheck/test/build for the embed, ui and app packages
+#   · clippy + tests for daylight-storage with the `autonomi` feature (its own
+#     job: the client tree is ~500 crates)
+#
+# The embedded job links the whole x0x daemon (cold build ~4 min) so it runs
+# as its own job with its own cache key and does not slow the fast gates.
+
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: short
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    name: fmt · clippy · test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      # rust-toolchain.toml pins 1.95.0 (x0x's floor); rustup honours it.
+      - name: Toolchain
+        run: rustup show && cargo --version
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-gates-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: ${{ runner.os }}-gates-
+      - name: cargo fmt
+        run: cargo fmt --all -- --check
+      - name: cargo clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: cargo test
+        run: cargo test --workspace
+
+  embedded-daemon:
+    name: embedded x0xd lifecycle
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: rustup show
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-embedded-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: ${{ runner.os }}-embedded-
+      - name: boot, sign, verify, local pub/sub, relaunch
+        run: cargo test -p daylight-x0x --features embedded --test embedded
+
+  web:
+    name: embed · ui · apps (pnpm)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      # Version comes from package.json `packageManager`; setting it here too
+      # makes action-setup fail ("Multiple versions of pnpm specified").
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: install
+        run: pnpm install --frozen-lockfile
+      - name: typecheck
+        run: pnpm -r typecheck
+      - name: test
+        run: pnpm -r test
+      - name: build
+        run: pnpm -r build
+
+  autonomi-feature:
+    name: daylight-storage --features autonomi
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: rustup show
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-autonomi-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: ${{ runner.os }}-autonomi-
+      - name: clippy
+        run: cargo clippy -p daylight-storage --all-targets --features autonomi -- -D warnings
+      - name: test (live test stays ignored)
+        run: cargo test -p daylight-storage --features autonomi

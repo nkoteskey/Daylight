@@ -1,0 +1,15 @@
+<!--
+  "Check this" (NORTH_STAR §A11 item 4). Paste the <intent-filter> into the
+  MainActivity <activity> element of
+  gen/android/app/src/main/AndroidManifest.xml after `cargo tauri android init`,
+  and make sure that activity has android:launchMode="singleTask" so a share
+  while the app runs arrives in onNewIntent instead of a second instance.
+  See README.md beside this file.
+-->
+<activity android:name=".MainActivity" android:launchMode="singleTask">
+    <intent-filter android:label="Check with Daylight">
+        <action android:name="android.intent.action.SEND" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="image/*" />
+    </intent-filter>
+</activity>

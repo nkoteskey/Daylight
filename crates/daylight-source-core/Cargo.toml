@@ -1,0 +1,38 @@
+[package]
+name        = "daylight-source-core"
+description = "The source app's core (ADR-0008, ADR-0009 option c): one method per shell command over crates/daylight-intake — parse an invite, strip EXIF/XMP on device, seal to the reporter's identity KEM key, write to the dead-drop slot or queue offline, duress-wipe. No Tauri, no daemon, no persisted identity."
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+repository.workspace   = true
+publish.workspace      = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# Real Autonomi backend for the dead-drop slots (`StorageConfig::Autonomi`).
+# Passes through to `daylight-storage/autonomi`; off by default so the
+# workspace gate stays hermetic.
+autonomi = ["daylight-storage/autonomi"]
+
+[dependencies]
+daylight-protocol = { workspace = true }
+daylight-identity = { workspace = true }
+daylight-storage  = { workspace = true }
+# Not in the root `[workspace.dependencies]` yet; path dep until it is.
+daylight-intake   = { path = "../daylight-intake" }
+serde             = { workspace = true }
+serde_json        = { workspace = true }
+thiserror         = { workspace = true }
+log               = { workspace = true }
+zeroize           = { workspace = true }
+hex               = { workspace = true }
+async-trait       = { workspace = true }
+tokio             = { workspace = true }
+getrandom         = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

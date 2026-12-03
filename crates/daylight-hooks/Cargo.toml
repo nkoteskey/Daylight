@@ -1,0 +1,57 @@
+[package]
+name        = "daylight-hooks"
+description = "Platform hooks for the open verification toolkit (ADR-0016, ADR-0017): a Mastodon reply bot and a bounded Bluesky labeler that run daylight-verify + daylight-c2pa over media and report the four-state verdict. The labeler's classical atproto key signs public labels only and never touches a Daylight identity, record or article."
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+repository.workspace   = true
+publish.workspace      = true
+
+# Spec: docs/DAYLIGHT_NORTH_STAR.md §A11 item 5 (platform hooks);
+# ADR-0016 (open verification toolkit); ADR-0017 (platform hooks and the
+# bounded classical key, Proposed).
+#
+# BOUNDARY (ADR-0017): this crate must never depend on daylight-identity,
+# daylight-publish, daylight-storage, daylight-x0x or saorsa-pqc, and no
+# other crate may depend on k256. The labeler's k256 key signs atproto
+# labels and nothing else. `tests/boundary.rs` enforces both.
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "daylight-mastodon-bot"
+path = "src/bin/daylight-mastodon-bot.rs"
+
+[[bin]]
+name = "daylight-bsky-labeler"
+path = "src/bin/daylight-bsky-labeler.rs"
+
+[dependencies]
+daylight-verify = { path = "../daylight-verify" }
+daylight-c2pa   = { path = "../daylight-c2pa" }
+# Record *types* only (claimant ids for claim weighting). Never signed here.
+daylight-protocol = { workspace = true }
+async-trait     = { workspace = true }
+base64          = { workspace = true }
+bs58            = "0.5"
+futures-util    = { workspace = true }
+getrandom       = { workspace = true }
+hex             = { workspace = true }
+log             = { workspace = true }
+reqwest         = { workspace = true }
+serde           = { workspace = true }
+serde_json      = { workspace = true }
+sha2            = "0.10"
+thiserror       = { workspace = true }
+tokio           = { workspace = true, features = ["net", "signal"] }
+url             = "2"
+zeroize         = { workspace = true }
+# atproto label signing only (ADR-0017). The only classical signature key
+# in Daylight. Never used for Daylight identities, records or articles.
+k256            = { version = "0.13", default-features = false, features = ["ecdsa", "sha256", "std"] }
+axum            = { version = "0.7", default-features = false, features = ["http1", "tokio", "query", "json", "ws"] }
+
+[dev-dependencies]
+tokio-tungstenite = "0.24"

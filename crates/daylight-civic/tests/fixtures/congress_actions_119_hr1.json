@@ -1,0 +1,108 @@
+{
+    "actions": [
+        {
+            "actionCode": "E40000",
+            "actionDate": "2025-07-04",
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "text": "Became Public Law No: 119-21.",
+            "type": "President"
+        },
+        {
+            "actionCode": "36000",
+            "actionDate": "2025-07-04",
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "text": "Became Public Law No: 119-21.",
+            "type": "BecameLaw"
+        },
+        {
+            "actionCode": "E30000",
+            "actionDate": "2025-07-04",
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "text": "Signed by President.",
+            "type": "President"
+        },
+        {
+            "actionCode": "36000",
+            "actionDate": "2025-07-04",
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "text": "Signed by President.",
+            "type": "BecameLaw"
+        },
+        {
+            "actionCode": "E20000",
+            "actionDate": "2025-07-03",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Presented to President.",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "28000",
+            "actionDate": "2025-07-03",
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "text": "Presented to President.",
+            "type": "President"
+        },
+        {
+            "actionCode": "H41931",
+            "actionDate": "2025-07-03",
+            "actionTime": "14:31:40",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Motion to reconsider laid on the table Agreed to without objection.",
+            "type": "ResolvingDifferences"
+        },
+        {
+            "actionCode": "H41610",
+            "actionDate": "2025-07-03",
+            "actionTime": "14:31:38",
+            "recordedVotes": [
+                {
+                    "chamber": "House",
+                    "congress": 119,
+                    "date": "2025-07-03T18:31:38Z",
+                    "rollNumber": 190,
+                    "sessionNumber": 1,
+                    "url": "https://clerk.house.gov/evs/2025/roll190.xml"
+                }
+            ],
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "On motion that the House agree to the Senate amendment Agreed to by recorded vote: 218 - 214 (Roll no. 190). (text: CR H3059-3143)",
+            "type": "ResolvingDifferences"
+        }
+    ],
+    "pagination": {
+        "count": 59,
+        "next": "https://api.congress.gov/v3/bill/119/hr/1/actions?offset=8&limit=8&format=json"
+    },
+    "request": {
+        "billNumber": "1",
+        "billType": "hr",
+        "billUrl": "https://api.congress.gov/v3/bill/119/hr/1?format=json",
+        "congress": "119",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

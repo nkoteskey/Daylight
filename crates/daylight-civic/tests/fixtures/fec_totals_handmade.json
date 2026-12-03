@@ -1,0 +1,22 @@
+{
+  "_comment": "HAND-AUTHORED from the published api.open.fec.gov /v1/candidate/{id}/totals/ schema; figures are illustrative placeholders, not Arrington's real totals (the live endpoint was rate-limited from the build container on 2026-10-23). The candidate id H6TX19099 is real (from the captured /candidates/search response).",
+  "api_version": "1.0",
+  "pagination": {"count": 1, "page": 1, "pages": 1, "per_page": 20},
+  "results": [
+    {
+      "candidate_id": "H6TX19099",
+      "cycle": 2024,
+      "election_year": 2024,
+      "receipts": 1234567.89,
+      "disbursements": 987654.32,
+      "cash_on_hand_end_period": 456789.01,
+      "individual_itemized_contributions": 600000.0,
+      "individual_unitemized_contributions": 50000.5,
+      "other_political_committee_contributions": 400000.0,
+      "coverage_start_date": "2023-01-01T00:00:00",
+      "coverage_end_date": "2024-12-31T00:00:00",
+      "last_report_year": 2024,
+      "last_report_type_full": "YEAR-END"
+    }
+  ]
+}

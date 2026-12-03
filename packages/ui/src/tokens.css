@@ -1,0 +1,64 @@
+/* Daylight — design tokens
+ * Warm-spectrum amber on deep navy. Cream off-white for light contexts.
+ * No saturated red/yellow/green ever used as UI signals.
+ */
+
+:root {
+  /* Light family — dawn → late-dawn → deep-amber */
+  --amber-pale:    #FFE9B3;   /* highlights, brightest sun core */
+  --amber-bright:  #F4B860;   /* canonical brand amber */
+  --amber:         #E89A3C;   /* core */
+  --amber-deep:    #C77A28;   /* shadow accents, hover */
+  --amber-ember:   #8A4A14;   /* deepest pillar dim */
+
+  /* Dark family — predawn → night */
+  --bg-deep:       #0A0E1A;   /* canonical dark — moment before dawn */
+  --bg-warm:       #14151F;   /* warmer composition base */
+  --bg-haze:       #2D2419;   /* horizon glow / atmospheric */
+  --bg-elev:       #161A26;   /* card / panel */
+
+  /* Neutrals on dark */
+  --ink-cream:     #E8E4D9;   /* primary text on dark */
+  --ink-muted:     #9DA0AD;
+  --ink-faint:     #6B6E7A;
+  --rule:          #2A2F3C;   /* hairline */
+  --rule-faint:    #1C2030;
+
+  /* Light mode */
+  --paper:         #FAF7F0;   /* warm off-white */
+  --paper-2:       #F2EDE0;   /* card on paper */
+  --ink-deep:      #0F1623;   /* primary on paper */
+  --ink-mid:       #4A4F5C;
+  --ink-soft:      #7A7E8A;
+  --rule-paper:    #DCD6C7;
+
+  /* Type scale (modular, 1.250) */
+  --t-display:     clamp(48px, 7vw, 96px);
+  --t-h1:          44px;
+  --t-h2:          32px;
+  --t-h3:          22px;
+  --t-body:        18px;
+  --t-small:       14px;
+  --t-micro:       12px;
+  --t-mono:        13px;
+
+  /* Spacing (4px base) */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+
+  /* Geometry */
+  --r-0: 0;     --r-1: 2px;   --r-2: 4px;   --r-3: 6px;
+
+  /* Type families (owner, 2026-10-31; docs/design/ux-review-2026-10-31 §7):
+   * Source Serif 4 for headlines, feed titles and standfirsts; Source Sans 3,
+   * its companion, for reading copy and interface text; mono only for ids,
+   * keys and fingerprints. */
+  --ff-display: 'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
+  --ff-body:    'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --ff-sans:    'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --ff-mono:    'JetBrains Mono', 'Berkeley Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* Self-hosted by the reader (apps/daylight/src/styles/fonts.css; SIL OFL, see
+ * apps/daylight/public/fonts/LICENSE.md): Source Serif 4, Source Sans 3 and
+ * JetBrains Mono. apps/daylight-source keeps its own tokens and fonts. */

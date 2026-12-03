@@ -1,0 +1,54 @@
+# Tauri 2 shell for `apps/daylight` (ADR-0008). Standalone workspace so the
+# root `crates/*` workspace stays free of webkit/gtk build requirements; the
+# Daylight crates are pulled in by path when `daylight-app-core` is wired.
+#
+# Not built in CI yet: the container this scaffold was written in has no
+# webkit2gtk. Build with `pnpm --filter daylight-app tauri build` on a
+# machine with the Tauri 2 prerequisites.
+
+[package]
+name = "daylight-app"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.95"
+license = "Apache-2.0"
+publish = false
+description = "Daylight reader + reporter shell"
+
+[workspace]
+
+[lib]
+name = "daylight_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-log = "2"
+log = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# The core: every command delegates here and the wire types come from its
+# `wire` module. Keep the path pin in sync with the root workspace so one
+# `daylight-protocol` type set flows through the shell. Features: the OS
+# keystore (S-2) and the in-process daemon (ADR-0003) are on in every app
+# build; `autonomi` (S-1) is opt-in until the live-network lane exists.
+daylight-app-core = { path = "../../../crates/daylight-app-core", features = ["os-keystore", "embedded"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "fs"] }
+
+[features]
+default = []
+# Real Autonomi storage backend (heavy build; see daylight-storage).
+autonomi = ["daylight-app-core/autonomi"]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+todo = "deny"
+unimplemented = "deny"

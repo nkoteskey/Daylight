@@ -1,0 +1,27 @@
+[package]
+name        = "daylight-civic"
+description = "Civic transparency and witness layer (ADR-0020): bills captured from the official record and hashed, drafts diffed, early-warning alerts, verified district counts from signed attestations and stances, roll-call votes, FEC figures, response and claim ledgers, bridging context notes, and the bill Daylight Score over the five locked pillars. Every record is a receipt: hashed, sourced, signed under its own context. No fetching here; no verdicts anywhere."
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+repository.workspace   = true
+publish.workspace      = true
+
+[lints]
+workspace = true
+
+[dependencies]
+daylight-protocol = { workspace = true }
+daylight-identity = { workspace = true }
+serde             = { workspace = true }
+serde_json        = { workspace = true }
+thiserror         = { workspace = true }
+hex               = { workspace = true }
+chrono            = { version = "0.4", default-features = false, features = ["serde", "clock"] }
+similar           = "3"
+roxmltree         = "0.21"
+ring              = { workspace = true }
+x509-parser       = { workspace = true }
+
+[dev-dependencies]

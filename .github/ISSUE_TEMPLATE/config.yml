@@ -1,0 +1,6 @@
+# Issues use the bug report or feature request templates.
+# Security vulnerabilities never go in an issue: see SECURITY.md (GitHub
+# Security Advisories, "Report a vulnerability" on the Security tab).
+# Once the public repository URL is fixed, add a `contact_links` entry
+# pointing at <repo>/security/advisories/new.
+blank_issues_enabled: false

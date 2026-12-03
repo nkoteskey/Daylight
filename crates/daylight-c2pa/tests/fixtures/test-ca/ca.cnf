@@ -1,0 +1,10 @@
+[req]
+distinguished_name=dn
+prompt=no
+[dn]
+CN=Daylight Test Root CA (tests only)
+O=Daylight tests
+[v3_ca]
+basicConstraints=critical,CA:TRUE
+keyUsage=critical,keyCertSign,cRLSign
+subjectKeyIdentifier=hash

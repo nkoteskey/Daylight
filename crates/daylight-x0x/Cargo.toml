@@ -1,0 +1,45 @@
+[package]
+name        = "daylight-x0x"
+description = "Daylight's client for the x0x mesh daemon: filesystem config discovery, a self-healing REST client, SSE event streams, and (feature `embedded`) an in-process x0xd with the mobile lifecycle every app shell needs."
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+repository.workspace   = true
+publish.workspace      = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# Run x0xd inside this process via `x0x::server::serve`. Every Daylight app
+# shell turns this on (desktop and mobile alike — ADR-0003); it is off by
+# default so library consumers and CI don't link the full daemon.
+embedded = ["dep:x0x"]
+
+[dependencies]
+daylight-protocol = { workspace = true }
+daylight-identity = { workspace = true }
+serde             = { workspace = true }
+serde_json        = { workspace = true }
+thiserror         = { workspace = true }
+log               = { workspace = true }
+tokio             = { workspace = true }
+reqwest           = { workspace = true }
+futures-util      = { workspace = true }
+bytes             = { workspace = true }
+base64            = { workspace = true }
+hex               = { workspace = true }
+dirs              = "6"
+# x0xd derives an agent id as SHA-256("AUTONOMI_PEER_ID_V2:" || ML-DSA-65
+# public key) (ant-quic `derive_peer_id_from_public_key`); `enroll.rs`
+# reproduces that one hash so a directory entry's agent key can be bound to
+# its agent id. Already in the graph through x0x; no new crate.
+sha2              = "0.10"
+getrandom         = { workspace = true }
+x0x               = { workspace = true, optional = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+axum     = "0.7"

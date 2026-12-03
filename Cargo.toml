@@ -1,0 +1,71 @@
+# Daylight workspace root.
+#
+# Layout (see docs/ARCHITECTURE.md):
+#   crates/daylight-protocol   pure types + canonical encoding + signing DST (no I/O)
+#   crates/daylight-identity   reporter/source identities: ML-DSA-65 + ML-KEM-768 via saorsa-pqc,
+#                              sealed keystore, device enrollment, four-word addresses
+#   crates/daylight-x0x        x0xd client (REST + SSE) and in-process embedded daemon lifecycle
+#   crates/daylight-storage    ContentStore seam: memory + dev-fs now, Autonomi next
+#   crates/daylight-publish    build / sign / verify / store publications and edit chains
+#   crates/daylight-score      Daylight Score computation from a VerificationReport
+#   crates/daylight-accountability  bonds, the five slash predicates, Escrow seam (MemoryEscrow; TDL later)
+#   crates/daylight-hooks      Mastodon bot + Bluesky labeler (ADR-0017; the only classical key,
+#                              signs public atproto labels only)
+#   crates/daylight-cli        `daylight` binary
+#   apps/*/src-tauri           Tauri 2 shells (added in F-2)
+
+[workspace]
+members  = ["crates/*"]
+resolver = "2"
+
+[workspace.package]
+version      = "0.1.0"
+edition      = "2021"
+rust-version = "1.95"
+license      = "Apache-2.0"
+repository   = "https://github.com/nkoteskey/daylight"
+publish      = false
+
+[workspace.dependencies]
+daylight-protocol = { path = "crates/daylight-protocol" }
+daylight-identity = { path = "crates/daylight-identity" }
+daylight-x0x      = { path = "crates/daylight-x0x" }
+daylight-storage  = { path = "crates/daylight-storage" }
+daylight-publish  = { path = "crates/daylight-publish" }
+daylight-score    = { path = "crates/daylight-score" }
+daylight-accountability = { path = "crates/daylight-accountability" }
+daylight-civic    = { path = "crates/daylight-civic" }
+
+# Saorsa Labs stack — pinned exactly; bumps are reviewed changes, never automatic
+# (docs/northstar/RISKS.md #5).
+saorsa-pqc           = "=0.5.1"
+four-word-networking = "=2.7.0"
+x0x                  = "=0.41.1"
+
+serde       = { version = "1", features = ["derive"] }
+serde_json  = { version = "1", features = ["preserve_order"] }
+thiserror   = "2"
+log         = "0.4"
+blake3      = "1"
+hex         = "0.4"
+base64      = "0.22"
+zeroize     = { version = "1", features = ["derive"] }
+async-trait = "0.1"
+tokio       = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "fs"] }
+reqwest     = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+bytes       = "1"
+getrandom   = "0.2"
+tempfile    = "3"
+# Already in the graph through c2pa; pinned to those versions for the
+# official-PDF signature check (daylight-civic::official_pdf).
+ring        = "=0.17.14"
+x509-parser = { version = "=0.18.1", features = ["verify"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+todo = "deny"
+unimplemented = "deny"

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Daylight — Brand & Score</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { font-family: 'Source Serif 4', serif; background: #f0eee9; }
+  * { box-sizing: border-box; }
+  @keyframes dl-rise { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+  @keyframes dl-fill { from { stroke-dashoffset: 100%; } to { stroke-dashoffset: 0; } }
+  @keyframes dl-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes dl-fill-w { from { width: 0 !important; opacity: 0; } }
+  @keyframes dl-fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="daylight-score.jsx"></script>
+<script type="text/babel" src="daylight-applications.jsx"></script>
+<script type="text/babel" src="daylight-strata.jsx"></script>
+<script type="text/babel" src="daylight-pages.jsx"></script>
+<script type="text/babel" src="daylight-extras.jsx"></script>
+<script type="text/babel" src="daylight-final.jsx"></script>
+<script type="text/babel" src="daylight-tooling.jsx"></script>
+<script type="text/babel" src="daylight-trust.jsx"></script>
+<script type="text/babel" data-presets="react">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "mode": "dark"
+}/*EDITMODE-END*/;
+
+const VALS_HIGH = [9, 8, 9, 8, 9];
+const VALS_MID  = [6, 7, 5, 6, 7];
+const VALS_LOW  = [2, 3, 1, 2, 3];
+
+function ScoreFrame({ children, mode, label, sub }) {
+  const paper = mode === 'light';
+  return (
+    <div style={{
+      background: paper ? '#FAF7F0' : '#0A0E1A',
+      width: '100%', height: '100%',
+      display: 'flex', flexDirection: 'column', padding: 24, gap: 8,
+      fontFamily: "'Source Serif 4', serif",
+      color: paper ? '#0F1623' : '#E8E4D9',
+    }}>
+      <div style={{ fontFamily: "'Inter Tight', sans-serif", fontSize: 11, letterSpacing: '0.16em', color: paper ? '#7A7E8A' : '#9DA0AD' }}>{label}</div>
+      {sub && <div style={{ fontSize: 13, fontStyle: 'italic', color: paper ? '#7A7E8A' : '#9DA0AD' }}>{sub}</div>}
+      <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 0 }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  const mode = tweaks.mode;
+
+  return (
+    <>
+      <DesignCanvas>
+        {/* —————————— FAVORITES, EXPANDED —————————— */}
+        <DCSection id="canon" title="Canonical direction" subtitle="Built out from your favorites: Wordmark B (with horizon-and-sun rule) + Score B (Strata). Everything that follows uses this pair.">
+          <DCArtboard id="canon-homepage" label="Homepage hero" width={1280} height={920}>
+            <Homepage mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="canon-article" label="Article page (Strata)" width={1240} height={920}>
+            <ArticlePageStrata mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="canon-reporter" label="Reporter profile" width={1080} height={680}>
+            <ReporterProfile mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="canon-intake" label="Source intake (mobile)" width={400} height={780}>
+            <SourceIntake mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="canon-share" label="Social / OG share card · 1200×630" width={960} height={504}>
+            <ShareCard mode={mode} vals={VALS_HIGH} />
+          </DCArtboard>
+          <DCArtboard id="canon-share-low" label="Share card · low score · 1200×630" width={960} height={504}>
+            <ShareCard mode={mode} vals={VALS_LOW} />
+          </DCArtboard>
+          <DCArtboard id="canon-method" label="Methodology page" width={1240} height={1080}>
+            <MethodologyPage mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="canon-icons" label="App icon · favicon" width={920} height={520}>
+            <AppIcons mode={mode === 'light' ? 'dark' : 'dark'} />
+          </DCArtboard>
+          <DCArtboard id="canon-icons-light" label="App icon · light context" width={920} height={520}>
+            <AppIcons mode="light" />
+          </DCArtboard>
+          <DCArtboard id="canon-onepager" label="Brand book · one-pager" width={1240} height={780}>
+            <BrandOnePager mode={mode} />
+          </DCArtboard>
+        </DCSection>
+
+        {/* —————————— FEED + COMPARE —————————— */}
+        <DCSection id="feed-compare" title="Reader contexts" subtitle="Where the score lives in real reading flows.">
+          <DCArtboard id="reader-feed" label="Reader feed (mobile) · 390×844" width={390} height={844}>
+            <ReaderFeed mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="others-covered" label="How others covered this" width={1240} height={680}>
+            <OthersCovered mode={mode} />
+          </DCArtboard>
+        </DCSection>
+
+        {/* —————————— FUNDING —————————— */}
+        <DCSection id="funding" title="Funding & support" subtitle="Donation-funded, advertising-free. Tipping flows directly, 0% fee.">
+          <DCArtboard id="donation" label="Donation page" width={1240} height={780}>
+            <DonationPage mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="tipping" label="Tipping flow (mobile) · 390×680" width={390} height={680}>
+            <TippingFlow mode={mode} />
+          </DCArtboard>
+        </DCSection>
+
+        {/* —————————— ANIMATION SPEC —————————— */}
+        <DCSection id="anim-spec" title="Animation specification" subtitle="Bloom on initial display. Hold static after. Reduced-motion: render final state immediately.">
+          <DCArtboard id="anim-doc" label="Bloom timing & easing" width={1240} height={620}>
+            <AnimationSpec mode={mode} />
+          </DCArtboard>
+        </DCSection>
+
+        {/* —————————— TOOLING & INTEGRITY SURFACES —————————— */}
+        <DCSection id="tooling" title="Tooling & integrity surfaces" subtitle="The product behind the article: edit history, encrypted messenger (source + reporter), identity attestation flow, drafting desk, and key management.">
+          <DCArtboard id="tool-edits" label="Edit history · version walk" width={1240} height={840}>
+            <EditHistory mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="tool-source-conv" label="Source conversation (mobile)" width={400} height={800}>
+            <SourceConversation mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="tool-inbox" label="Reporter inbox" width={1240} height={760}>
+            <ReporterInbox mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="tool-attest" label="Identity attestation flow" width={1240} height={920}>
+            <AttestationFlow mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="tool-publish" label="Drafting desk" width={1280} height={840}>
+            <PublishingDesk mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="tool-settings" label="Settings · keys & devices" width={1240} height={920}>
+            <SettingsKeys mode={mode} />
+          </DCArtboard>
+        </DCSection>
+
+        {/* —————————— EVIDENCE & READER —————————— */}
+        <DCSection id="evidence" title="Evidence & reader inspection" subtitle="Where 'verifiable journalism' becomes inspectable. Per-article evidence panel, claim-level hover, and the reader's own configuration.">
+          <DCArtboard id="ev-inspector" label="Evidence inspector" width={1240} height={760}>
+            <EvidenceInspector mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="ev-claim" label="Cited-claim hover · in-article" width={920} height={520}>
+            <CitedClaim mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="ev-reader" label="Reader account & feed" width={1240} height={680}>
+            <ReaderAccount mode={mode} />
+          </DCArtboard>
+        </DCSection>
+
+        {/* —————————— EDITORIAL —————————— */}
+        <DCSection id="editorial" title="Editorial system" subtitle="Multi-person review, outlet-level identity, and the corrections loop.">
+          <DCArtboard id="ed-workflow" label="Editorial workflow" width={1180} height={780}>
+            <EditorialWorkflow mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="ed-outlet" label="Outlet profile" width={1180} height={840}>
+            <OutletProfile mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="ed-corrections" label="Corrections inbox" width={1240} height={680}>
+            <CorrectionsInbox mode={mode} />
+          </DCArtboard>
+        </DCSection>
+
+        {/* —————————— SOURCE PROTECTION —————————— */}
+        <DCSection id="source-protect" title="Source protection" subtitle="Before the channel opens.">
+          <DCArtboard id="sp-onboarding" label="Source threat-model walkthrough" width={400} height={760}>
+            <SourceOnboarding mode={mode} />
+          </DCArtboard>
+        </DCSection>
+
+        {/* —————————— TRANSPARENCY & GOVERNANCE —————————— */}
+        <DCSection id="trans-gov" title="Transparency & governance" subtitle="Public log, network facts, financial receipts, and who decides.">
+          <DCArtboard id="tg-log" label="Public transparency log" width={1240} height={780}>
+            <TransparencyLog mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="tg-network" label="Network statistics" width={1240} height={780}>
+            <NetworkStats mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="tg-receipts" label="Quarterly receipts ledger" width={1180} height={780}>
+            <ReceiptsLedger mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="tg-governance" label="Governance" width={1180} height={840}>
+            <GovernancePage mode={mode} />
+          </DCArtboard>
+        </DCSection>
+
+        {/* —————————— BRAND BOOK FORMALIZATION —————————— */}
+        <DCSection id="brand-formal" title="Brand book formalization" subtitle="Pillar icon system and wordmark spec sheet.">
+          <DCArtboard id="bf-pillars" label="Pillar icons · system" width={1100} height={620}>
+            <PillarIcons mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="bf-wordmark" label="Wordmark spec" width={1100} height={680}>
+            <WordmarkSpec mode={mode} />
+          </DCArtboard>
+        </DCSection>
+
+        {/* —————————— STRATA ALL SCALES —————————— */}
+        <DCSection id="strata-scales" title="Strata · all six scales" subtitle="The chosen score interpretation, sized for every context. Score = 86, mode follows your toggle.">
+          <DCArtboard id="st-hero" label="01 · Hero · 1200×600" width={1240} height={680}>
+            <StrataHero values={VALS_HIGH} mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="st-article" label="02 · Article embed · 800×400" width={840} height={300}>
+            <StrataArticle values={VALS_HIGH} mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="st-embed" label="03 · External embed · 320×180" width={360} height={220}>
+            <StrataEmbed values={VALS_HIGH} mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="st-compact" label="04 · Compact feed · 120×60" width={180} height={120}>
+            <div style={{ background: mode === 'light' ? '#FAF7F0' : '#0A0E1A', width: '100%', height: '100%', padding: 12 }}>
+              <StrataCompact values={VALS_HIGH} mode={mode} />
+            </div>
+          </DCArtboard>
+          <DCArtboard id="st-inline" label="05 · Inline fallback" width={400} height={120}>
+            <div style={{ background: mode === 'light' ? '#FAF7F0' : '#0A0E1A', width: '100%', height: '100%', display: 'flex', alignItems: 'center', padding: 24 }}>
+              <StrataInline values={VALS_HIGH} mode={mode} />
+            </div>
+          </DCArtboard>
+          <DCArtboard id="st-anim" label="06 · Bloom animation" width={840} height={460}>
+            <StrataAnim mode={mode} />
+          </DCArtboard>
+        </DCSection>
+
+        {/* —————————— STRATA RANGE —————————— */}
+        <DCSection id="strata-range" title="Strata · score range" subtitle="High (86) → mid (62) → low (22). Low scores read as faded amber, never alarm.">
+          <DCArtboard id="st-86" label="High · 86" width={840} height={300}>
+            <StrataArticle values={VALS_HIGH} mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="st-62" label="Mid · 62" width={840} height={300}>
+            <StrataArticle values={VALS_MID} mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="st-22" label="Low · 22" width={840} height={300}>
+            <StrataArticle values={VALS_LOW} mode={mode} />
+          </DCArtboard>
+        </DCSection>
+
+        {/* —————————— FOUNDATIONS —————————— */}
+        <DCSection id="foundations" title="Foundations" subtitle="Reference: typography, color, wordmarks. Wordmark B remains canonical.">
+          <DCArtboard id="wm-b" label="Wordmark B (canonical)" width={520} height={280}>
+            <div style={{ background: mode === 'light' ? '#FAF7F0' : '#0A0E1A', width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 32 }}>
+              <WordmarkB mode={mode} size={72} />
+            </div>
+          </DCArtboard>
+          <DCArtboard id="type" label="Typography" width={920} height={620}>
+            <TypeSpecimen mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="color" label="Color tokens" width={780} height={620}>
+            <ColorTokens mode={mode} />
+          </DCArtboard>
+        </DCSection>
+      </DesignCanvas>
+
+      <TweaksPanel title="Tweaks">
+        <TweakSection title="Mode">
+          <TweakRadio
+            label="Light / dark"
+            value={tweaks.mode}
+            options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]}
+            onChange={v => setTweak('mode', v)}
+          />
+        </TweakSection>
+        <TweakSection title="About">
+          <div style={{ fontFamily: "'Inter Tight', sans-serif", fontSize: 12, color: '#6b5a3a', lineHeight: 1.55 }}>
+            Built out from your favorites: Wordmark B + Strata score, biased light-mode. Toggle here cascades through every artboard.
+          </div>
+        </TweakSection>
+      </TweaksPanel>
+    </>
+  );
+}
+
+function StrataAnim({ mode }) {
+  const [k, setK] = React.useState(0);
+  React.useEffect(() => {
+    const t = setInterval(() => setK(x => x + 1), 3600);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <div onMouseEnter={() => setK(x => x + 1)} style={{ cursor: 'pointer', width: '100%', height: '100%' }} key={k}>
+      <StrataHero values={[9,8,9,8,9]} mode={mode} animate={true} showWordmark={false} />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

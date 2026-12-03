@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Daylight — Brand & Score</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { font-family: 'Source Serif 4', serif; background: #f0eee9; }
+  * { box-sizing: border-box; }
+  /* Animations referenced by score components */
+  @keyframes dl-rise {
+    from { transform: scaleY(0); opacity: 0; }
+    to   { transform: scaleY(1); opacity: 1; }
+  }
+  @keyframes dl-fill {
+    from { stroke-dashoffset: 100%; }
+    to   { stroke-dashoffset: 0; }
+  }
+  @keyframes dl-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="daylight-score.jsx"></script>
+<script type="text/babel" src="daylight-applications.jsx"></script>
+<script type="text/babel" data-presets="react">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "mode": "dark"
+}/*EDITMODE-END*/;
+
+// Sample values — calibrated to read distinct
+const VALS_HIGH = [9, 8, 9, 8, 9];   // 86 — full sunrise
+const VALS_MID  = [6, 7, 5, 6, 7];   // 62 — mid-dawn
+const VALS_LOW  = [2, 3, 1, 2, 3];   // 22 — predawn
+
+function ScoreFrame({ children, mode, height = 420, label, sub }) {
+  const paper = mode === 'light';
+  return (
+    <div style={{
+      background: paper ? '#FAF7F0' : '#0A0E1A',
+      width: '100%',
+      height: '100%',
+      display: 'flex',
+      flexDirection: 'column',
+      padding: 24,
+      gap: 8,
+      fontFamily: "'Source Serif 4', serif",
+      color: paper ? '#0F1623' : '#E8E4D9',
+    }}>
+      <div style={{
+        fontFamily: "'Inter Tight', sans-serif",
+        fontSize: 11,
+        letterSpacing: '0.16em',
+        color: paper ? '#7A7E8A' : '#9DA0AD',
+      }}>{label}</div>
+      {sub && <div style={{ fontSize: 13, fontStyle: 'italic', color: paper ? '#7A7E8A' : '#9DA0AD' }}>{sub}</div>}
+      <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 0 }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  const mode = tweaks.mode;
+  // Both side-by-side — render each artboard pair in its mode regardless of toggle? 
+  // Brief asks "Both, side-by-side" — so each card is mode-locked; the toggle is for the mockup applications.
+
+  return (
+    <>
+      <DesignCanvas>
+        {/* —————————————————————— BRAND FOUNDATIONS —————————————————————— */}
+        <DCSection id="foundations" title="Brand foundations" subtitle="Type pairing, color tokens, wordmark candidates. Source Serif 4 stands in for Tiempos; Inter Tight for Söhne.">
+          <DCArtboard id="type-dark" label="Typography · dark" width={920} height={620}>
+            <TypeSpecimen mode="dark" />
+          </DCArtboard>
+          <DCArtboard id="type-light" label="Typography · light" width={920} height={620}>
+            <TypeSpecimen mode="light" />
+          </DCArtboard>
+          <DCArtboard id="color-dark" label="Color tokens · dark" width={780} height={620}>
+            <ColorTokens mode="dark" />
+          </DCArtboard>
+          <DCArtboard id="color-light" label="Color tokens · light" width={780} height={620}>
+            <ColorTokens mode="light" />
+          </DCArtboard>
+        </DCSection>
+
+        {/* —————————————————————— WORDMARKS —————————————————————— */}
+        <DCSection id="wordmarks" title="Wordmark · 3 directions" subtitle="A — pure type, masthead-quiet. B — wordmark + horizon-and-sun rule. C — capitalized small-caps with framing rules. The mark glyph (rising half-disc on a horizon) is shown beside each for size testing.">
+          <DCArtboard id="wm-a-dark" label="A · pure type · dark" width={520} height={280}>
+            <div style={{ background: '#0A0E1A', width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 32, padding: 32 }}>
+              <WordmarkA mode="dark" size={88} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: 24, color: '#6B6E7A', fontFamily: "'Inter Tight', sans-serif", fontSize: 11, letterSpacing: '0.14em' }}>
+                <MarkGlyph mode="dark" size={28} />
+                <MarkGlyph mode="dark" size={48} />
+                <MarkGlyph mode="dark" size={72} />
+              </div>
+            </div>
+          </DCArtboard>
+          <DCArtboard id="wm-a-light" label="A · pure type · light" width={520} height={280}>
+            <div style={{ background: '#FAF7F0', width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 32, padding: 32 }}>
+              <WordmarkA mode="light" size={88} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
+                <MarkGlyph mode="light" size={28} />
+                <MarkGlyph mode="light" size={48} />
+                <MarkGlyph mode="light" size={72} />
+              </div>
+            </div>
+          </DCArtboard>
+
+          <DCArtboard id="wm-b-dark" label="B · with horizon · dark" width={520} height={280}>
+            <div style={{ background: '#0A0E1A', width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 32 }}>
+              <WordmarkB mode="dark" size={72} />
+            </div>
+          </DCArtboard>
+          <DCArtboard id="wm-b-light" label="B · with horizon · light" width={520} height={280}>
+            <div style={{ background: '#FAF7F0', width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 32 }}>
+              <WordmarkB mode="light" size={72} />
+            </div>
+          </DCArtboard>
+
+          <DCArtboard id="wm-c-dark" label="C · masthead frame · dark" width={520} height={280}>
+            <div style={{ background: '#0A0E1A', width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '32px 56px' }}>
+              <div style={{ width: '100%' }}><WordmarkC mode="dark" size={88} /></div>
+            </div>
+          </DCArtboard>
+          <DCArtboard id="wm-c-light" label="C · masthead frame · light" width={520} height={280}>
+            <div style={{ background: '#FAF7F0', width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '32px 56px' }}>
+              <div style={{ width: '100%' }}><WordmarkC mode="light" size={88} /></div>
+            </div>
+          </DCArtboard>
+        </DCSection>
+
+        {/* —————————————————————— SCORE — INTERPRETATIONS —————————————————————— */}
+        <DCSection id="score-hero" title="Daylight Score · three interpretations" subtitle="Each row is one interpretation. Three score values (86, 62, 22) shown across — high to low, all without traffic-light color logic. Weak pillars exist but barely clear the haze.">
+          {/* Row A: Sunrise */}
+          <DCArtboard id="a-86" label="A · Sunrise · 86" width={620} height={400}>
+            <ScoreFrame mode="dark" label="A · SUNRISE · FULL DAWN" sub="Five beams fan upward from the rising sun. Pillar strength = beam length × luminance.">
+              <ScoreA values={VALS_HIGH} size={520} mode="dark" idSuffix="a-86" />
+            </ScoreFrame>
+          </DCArtboard>
+          <DCArtboard id="a-62" label="A · Sunrise · 62" width={620} height={400}>
+            <ScoreFrame mode="dark" label="A · SUNRISE · MID DAWN" sub="Mid-strength evidence — some pillars carry, others fade.">
+              <ScoreA values={VALS_MID} size={520} mode="dark" idSuffix="a-62" />
+            </ScoreFrame>
+          </DCArtboard>
+          <DCArtboard id="a-22" label="A · Sunrise · 22" width={620} height={400}>
+            <ScoreFrame mode="dark" label="A · SUNRISE · PREDAWN" sub="Thin evidence reads as the sky before sunrise. Honest, never alarming.">
+              <ScoreA values={VALS_LOW} size={520} mode="dark" idSuffix="a-22" />
+            </ScoreFrame>
+          </DCArtboard>
+
+          {/* Row B: Strata */}
+          <DCArtboard id="b-86" label="B · Strata · 86" width={620} height={400}>
+            <ScoreFrame mode="dark" label="B · STRATA · FULL" sub="Five horizontal strata, one per pillar. Information-dense, Bloomberg-coded.">
+              <ScoreB values={VALS_HIGH} size={520} mode="dark" idSuffix="b-86" />
+            </ScoreFrame>
+          </DCArtboard>
+          <DCArtboard id="b-62" label="B · Strata · 62" width={620} height={400}>
+            <ScoreFrame mode="dark" label="B · STRATA · MID" sub="Tracks remain even when light fades — the architecture is honest about what's missing.">
+              <ScoreB values={VALS_MID} size={520} mode="dark" idSuffix="b-62" />
+            </ScoreFrame>
+          </DCArtboard>
+          <DCArtboard id="b-22" label="B · Strata · 22" width={620} height={400}>
+            <ScoreFrame mode="dark" label="B · STRATA · LOW" sub="Most strata barely lit. The structure refuses to lie about thin evidence.">
+              <ScoreB values={VALS_LOW} size={520} mode="dark" idSuffix="b-22" />
+            </ScoreFrame>
+          </DCArtboard>
+
+          {/* Row C: Aperture */}
+          <DCArtboard id="c-86" label="C · Aperture · 86" width={620} height={400}>
+            <ScoreFrame mode="dark" label="C · APERTURE · FULL" sub="Five concentric arcs above the horizon. Each fills from the top toward the edges.">
+              <ScoreC values={VALS_HIGH} size={520} mode="dark" idSuffix="c-86" />
+            </ScoreFrame>
+          </DCArtboard>
+          <DCArtboard id="c-62" label="C · Aperture · 62" width={620} height={400}>
+            <ScoreFrame mode="dark" label="C · APERTURE · MID" sub="Concentric reading: identity strong, capture or storage may be lagging.">
+              <ScoreC values={VALS_MID} size={520} mode="dark" idSuffix="c-62" />
+            </ScoreFrame>
+          </DCArtboard>
+          <DCArtboard id="c-22" label="C · Aperture · 22" width={620} height={400}>
+            <ScoreFrame mode="dark" label="C · APERTURE · LOW" sub="Arcs barely formed. Like dawn light just beginning to bend over the horizon.">
+              <ScoreC values={VALS_LOW} size={520} mode="dark" idSuffix="c-22" />
+            </ScoreFrame>
+          </DCArtboard>
+        </DCSection>
+
+        {/* —————————————————————— SCORE — LIGHT MODE —————————————————————— */}
+        <DCSection id="score-light" title="Daylight Score · light mode" subtitle="Same three interpretations, dawn-on-paper variant. Amber deepens to retain contrast; haze warms.">
+          <DCArtboard id="a-light" label="A · Sunrise · paper · 86" width={620} height={400}>
+            <ScoreFrame mode="light" label="A · SUNRISE · PAPER">
+              <ScoreA values={VALS_HIGH} size={520} mode="light" idSuffix="a-l86" />
+            </ScoreFrame>
+          </DCArtboard>
+          <DCArtboard id="b-light" label="B · Strata · paper · 86" width={620} height={400}>
+            <ScoreFrame mode="light" label="B · STRATA · PAPER">
+              <ScoreB values={VALS_HIGH} size={520} mode="light" idSuffix="b-l86" />
+            </ScoreFrame>
+          </DCArtboard>
+          <DCArtboard id="c-light" label="C · Aperture · paper · 86" width={620} height={400}>
+            <ScoreFrame mode="light" label="C · APERTURE · PAPER">
+              <ScoreC values={VALS_HIGH} size={520} mode="light" idSuffix="c-l86" />
+            </ScoreFrame>
+          </DCArtboard>
+        </DCSection>
+
+        {/* —————————————————————— SCORE NUMBER TYPOGRAPHY —————————————————————— */}
+        <DCSection id="number-treatments" title="Score number · three treatments" subtitle="On the canonical Sunrise interpretation. Pick one to canonize. All on dark.">
+          <DCArtboard id="num-serif" label="Light-weight serif (current direction)" width={520} height={380}>
+            <ScoreFrame mode="dark" label="SERIF · 300 WEIGHT" sub="Quiet, journalistic. Reads as 'a number' not 'a stat.'">
+              <ScoreA values={VALS_HIGH} size={460} mode="dark" numberStyle="serif" idSuffix="n-serif" />
+            </ScoreFrame>
+          </DCArtboard>
+          <DCArtboard id="num-mono" label="Mono · measurement" width={520} height={380}>
+            <ScoreFrame mode="dark" label="MONO · MEASUREMENT" sub="Cooler, more instrumented — reads as a hash adjacent to the visual.">
+              <ScoreA values={VALS_HIGH} size={460} mode="dark" numberStyle="mono" idSuffix="n-mono" />
+            </ScoreFrame>
+          </DCArtboard>
+          <DCArtboard id="num-huge" label="Display · magazine cover" width={520} height={380}>
+            <ScoreFrame mode="dark" label="DISPLAY · COVER" sub="Number competes with the sunrise. Use only at hero scale.">
+              <ScoreA values={VALS_HIGH} size={460} mode="dark" numberStyle="huge" idSuffix="n-huge" />
+            </ScoreFrame>
+          </DCArtboard>
+        </DCSection>
+
+        {/* —————————————————————— SCORE — SCALES —————————————————————— */}
+        <DCSection id="score-scales" title="Score at six scales" subtitle="Hero · Article · Embed · Compact · Inline · Animation. Sunrise interpretation, score = 86.">
+          <DCArtboard id="scale-hero" label="01 · Hero · 1200×600" width={1240} height={680}>
+            <div style={{ background: '#0A0E1A', width: '100%', height: '100%', padding: 48, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                <WordmarkA mode="dark" size={48} />
+                <div style={{ fontFamily: "'Inter Tight', sans-serif", fontSize: 11, letterSpacing: '0.18em', color: '#9DA0AD' }}>HOW MUCH LIGHT</div>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'center' }}>
+                <ScoreA values={VALS_HIGH} size={1100} mode="dark" idSuffix="hero" />
+              </div>
+              <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: '#6B6E7A', textAlign: 'center', letterSpacing: '0.1em' }}>
+                CAPTURE · STORAGE · IDENTITY · EDITS · CITATIONS
+              </div>
+            </div>
+          </DCArtboard>
+          <DCArtboard id="scale-article" label="02 · Article · 800×400" width={840} height={460}>
+            <div style={{ background: '#0A0E1A', width: '100%', height: '100%', padding: 24 }}>
+              <div style={{ fontFamily: "'Inter Tight', sans-serif", fontSize: 11, letterSpacing: '0.16em', color: '#9DA0AD', marginBottom: 12 }}>DAYLIGHT SCORE</div>
+              <ScoreA values={VALS_HIGH} size={760} mode="dark" idSuffix="art2" />
+            </div>
+          </DCArtboard>
+          <DCArtboard id="scale-embed" label="03 · External embed · 320×180" width={360} height={220}>
+            <div style={{ background: '#0A0E1A', width: '100%', height: '100%', padding: 16, border: '1px solid #2A2F3C' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: "'Inter Tight', sans-serif", fontSize: 9, letterSpacing: '0.16em', color: '#9DA0AD', marginBottom: 4 }}>
+                <span>DAYLIGHT</span><span>↗ VIEW</span>
+              </div>
+              <ScoreA values={VALS_HIGH} size={320} mode="dark" showLabels={false} idSuffix="emb" />
+            </div>
+          </DCArtboard>
+          <DCArtboard id="scale-compact" label="04 · Compact feed · 120×60" width={180} height={120}>
+            <div style={{ background: '#0A0E1A', width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, padding: 16 }}>
+              <div style={{ width: 80 }}>
+                <ScoreA values={VALS_HIGH} size={80} mode="dark" showLabels={false} showNumber={false} animate={false} idSuffix="cmp" />
+              </div>
+              <div style={{ fontFamily: "'Source Serif 4', serif", fontSize: 28, fontWeight: 300, color: '#E8E4D9' }}>86</div>
+            </div>
+          </DCArtboard>
+          <DCArtboard id="scale-inline" label="05 · Inline fallback" width={360} height={120}>
+            <div style={{ background: '#0A0E1A', width: '100%', height: '100%', display: 'flex', alignItems: 'center', padding: 24, fontFamily: "'Source Serif 4', serif", color: '#E8E4D9', fontSize: 16, gap: 10 }}>
+              <span style={{ fontStyle: 'italic', color: '#9DA0AD' }}>verifiability</span>
+              <span style={{ display: 'inline-block', width: 10, height: 10, borderRadius: '50%', background: '#F4B860', boxShadow: '0 0 10px rgba(244,184,96,0.5)' }} />
+              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 14 }}>86 / 100</span>
+              <span style={{ color: '#6B6E7A', fontSize: 13, marginLeft: 'auto' }}>methodology →</span>
+            </div>
+          </DCArtboard>
+          <DCArtboard id="scale-anim" label="06 · Bloom animation" width={620} height={400}>
+            <ScoreFrame mode="dark" label="ANIMATION · BLOOM" sub="600ms total · staggered 80ms per beam · ease-out · sun brightens as beams complete. Hover to replay.">
+              <ScoreAnim />
+            </ScoreFrame>
+          </DCArtboard>
+        </DCSection>
+
+        {/* —————————————————————— APPLICATIONS —————————————————————— */}
+        <DCSection id="apps" title="Applications · article + reporter profile" subtitle={`Both pages reflect the dark-primary brand. Toggle the Tweaks panel for light-mode versions. Currently: ${mode}.`}>
+          <DCArtboard id="article" label={`Article page · ${mode}`} width={1240} height={1080}>
+            <ArticlePage mode={mode} />
+          </DCArtboard>
+          <DCArtboard id="reporter" label={`Reporter profile · ${mode}`} width={1080} height={680}>
+            <ReporterProfile mode={mode} />
+          </DCArtboard>
+        </DCSection>
+      </DesignCanvas>
+
+      <TweaksPanel title="Tweaks">
+        <TweakSection title="Application mode">
+          <TweakRadio
+            label="Article + reporter pages"
+            value={tweaks.mode}
+            options={[{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }]}
+            onChange={v => setTweak('mode', v)}
+          />
+        </TweakSection>
+        <TweakSection title="About">
+          <div style={{ fontFamily: "'Inter Tight', sans-serif", fontSize: 12, color: '#6b5a3a', lineHeight: 1.55 }}>
+            Foundations, wordmarks, and score interpretations are mode-locked so you can compare dark and light side-by-side. The mode toggle here only swaps the application mockups.
+          </div>
+        </TweakSection>
+      </TweaksPanel>
+    </>
+  );
+}
+
+// Bloom animation — replays on hover by re-keying the SVG.
+function ScoreAnim() {
+  const [k, setK] = React.useState(0);
+  React.useEffect(() => {
+    const t = setInterval(() => setK(x => x + 1), 3200);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <div onMouseEnter={() => setK(x => x + 1)} style={{ cursor: 'pointer' }}>
+      <ScoreA key={k} values={[9,8,9,8,9]} size={520} mode="dark" animate={true} idSuffix={`anim-${k}`} />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

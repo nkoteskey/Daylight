@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daylight embed — demo</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; background: #FAF7F0; color: #0F1623; font-family: 'Source Serif 4', Georgia, serif; font-size: 17px; line-height: 1.55; }
+  @media (prefers-color-scheme: dark) { body { background: #0A0E1A; color: #E8E4D9; } }
+  main { max-width: 640px; margin: 0 auto; padding: 48px 20px 96px; display: grid; gap: 40px; }
+  .kicker { font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, sans-serif; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+  h1 { font-size: 34px; line-height: 1.15; font-weight: 400; margin: 6px 0 0; }
+  p.lede { opacity: .8; margin: 0; }
+  section { display: grid; gap: 12px; }
+  .stage-label { font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, sans-serif; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .6; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .card { border-top: 1px solid rgba(128,128,128,.35); padding-top: 12px; display: grid; gap: 8px; }
+  .card h4 { margin: 0; font-weight: 400; font-size: 18px; line-height: 1.25; }
+  .row { display: flex; gap: 12px; align-items: center; font-family: 'Source Sans 3', 'Source Sans Pro', -apple-system, sans-serif; font-size: 13px; }
+  button { font: inherit; font-size: 13px; background: transparent; color: inherit; border: 1px solid rgba(128,128,128,.5); padding: 6px 12px; border-radius: 2px; cursor: pointer; }
+  pre { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 12px; overflow-x: auto; opacity: .85; }
+  code { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: .9em; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker">@daylight/embed · demo</div>
+    <h1>Verify anywhere</h1>
+    <p class="lede">This page loads <code>dist/embed.js</code> (the IIFE build, global <code>Daylight</code>), fetches <code>bundle.json</code>, verifies every signature and blob hash in the browser with no daemon and no network beyond the fetch, and renders the chain rule.</p>
+  </header>
+
+  <section>
+    <div class="stage-label">The embed — inline, under the headline</div>
+    <div id="embed"></div>
+    <div class="row">
+      <button id="theme" type="button">Preview on night</button>
+      <span id="stats"></span>
+    </div>
+  </section>
+
+  <section>
+    <div class="stage-label">Feed cards — same bundle, card scale; two synthetic scores for contrast</div>
+    <div class="cards">
+      <div class="card"><h4>The river that disappeared from the maps</h4><div id="card-live"></div></div>
+      <div class="card"><h4>Forty-one boatmen, one channel shift</h4><div id="card-2"></div></div>
+      <div class="card"><h4>Border Roads Organisation survey gap, 2021–26</h4><div id="card-3"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="stage-label">Hero</div>
+    <div id="hero"></div>
+  </section>
+
+  <section>
+    <div class="stage-label">Verification report (from <code>Daylight.verifyBundle</code>)</div>
+    <pre id="report"></pre>
+  </section>
+
+  <section>
+    <p class="lede"><small>About this bundle: <code>bundle.json</code> was exported by the real CLI (<code>daylight identity init</code>, <code>daylight publish</code> twice with a correction edit and a URL citation, <code>daylight bundle export &lt;head&gt;</code>); the reporter's signed identity document from <code>daylight identity export</code> was appended so the byline can show a name (see README). <code>bundle.rust-report.json</code> beside it is what <code>daylight bundle verify</code> printed for the same file; the test suite asserts this page's verifier agrees with it field for field. Byline shows the identity fingerprint; the four-word address needs the four-word-networking wordlist, which the embed does not carry.</small></p>
+  </section>
+</main>
+
+<script src="../dist/embed.js"></script>
+<script>
+(async () => {
+  const theme = { current: 'auto' };
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('theme');
+  const rerender = [];
+
+  const handle = await Daylight.mountEmbed(document.getElementById('embed'), { bundleUrl: './bundle.json' });
+  const rep = handle.report;
+  document.getElementById('stats').textContent = rep.ok
+    ? `${rep.records.length} records, ${rep.blobs.length} blobs · aggregate ${rep.aggregate} / 100`
+    : rep.problems.join(' ');
+
+  const synthetic = { a2: { capture: 12, storage: 20, identity: 9, edits: 20, citations: 10 }, a3: { capture: 0, storage: 20, identity: 4, edits: 20, citations: 7 } };
+  const mount = (id, score, opts) => {
+    const el = document.getElementById(id);
+    const h = Daylight.renderChainRule(el, score, opts);
+    rerender.push(() => Daylight.renderChainRule(el, score, { ...opts, theme: theme.current }));
+    return h;
+  };
+  if (rep.report) {
+    mount('card-live', rep.score, { scale: 'card' });
+    mount('hero', rep.score, { scale: 'hero', pillarFacts: rep.pillarFacts });
+  }
+  mount('card-2', synthetic.a2, { scale: 'card' });
+  mount('card-3', synthetic.a3, { scale: 'card' });
+
+  themeBtn.addEventListener('click', () => {
+    const dark = theme.current === 'auto' ? !window.matchMedia('(prefers-color-scheme: dark)').matches : theme.current !== 'dark';
+    theme.current = dark ? 'dark' : 'light';
+    root.style.colorScheme = theme.current;
+    document.body.style.background = dark ? '#0A0E1A' : '#FAF7F0';
+    document.body.style.color = dark ? '#E8E4D9' : '#0F1623';
+    themeBtn.textContent = dark ? 'Preview on paper' : 'Preview on night';
+    document.querySelectorAll('.dl-chain').forEach((el) => el.setAttribute('data-dl-theme', theme.current));
+  });
+
+  const { report, score, aggregate, presented, versions, laterVersions, problems, pillarFacts } = rep;
+  document.getElementById('report').textContent = JSON.stringify({ ok: rep.ok, aggregate, score, presented: presented && { title: presented.title, contentHash: presented.contentHash, author: presented.author }, versions: versions.map((v) => v.contentHash.slice(0, 16)), laterVersions: laterVersions.map((v) => v.contentHash.slice(0, 16)), problems, report, pillarFacts }, null, 2);
+})();
+</script>
+</body>
+</html>

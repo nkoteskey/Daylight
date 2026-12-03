@@ -1,0 +1,39 @@
+[package]
+name        = "daylight-identity"
+description = "Daylight identities: ML-DSA-65 signing and ML-KEM-768 key-exchange keypairs via saorsa-pqc, identity ids and four-word addresses, record signing and verification, device enrollment, and a sealed keystore whose wrapping key lives in the OS credential store."
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+repository.workspace   = true
+publish.workspace      = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# Store the keystore wrapping key in the OS credential store (macOS/iOS
+# Keychain, Windows Credential Manager, Linux kernel keyutils). Off by
+# default so hermetic builds and CI never touch a real keychain; apps turn
+# it on. Pure-Rust backends only — no libdbus link.
+os-keystore = ["dep:keyring"]
+
+[dependencies]
+daylight-protocol    = { workspace = true }
+saorsa-pqc           = { workspace = true }
+four-word-networking = { workspace = true }
+serde                = { workspace = true }
+serde_json           = { workspace = true }
+thiserror            = { workspace = true }
+blake3               = { workspace = true }
+hex                  = { workspace = true }
+base64               = { workspace = true }
+zeroize              = { workspace = true }
+chacha20poly1305     = "0.10"
+sharks               = "0.5"
+getrandom            = { workspace = true }
+keyring              = { version = "3.6", optional = true, default-features = false, features = ["apple-native", "windows-native", "linux-native"] }
+
+[dev-dependencies]
+tempfile = { workspace = true }

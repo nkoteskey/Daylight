@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Filled in by install-macos.sh. The API key is not in here: the CLI reads
+     it at run time from the env file named in ProgramArguments below. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>org.daylight.civic-sync</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__BIN__</string>
+    <string>--data-dir</string>
+    <string>__DATA_DIR__</string>
+    <string>bill</string>
+    <string>sync</string>
+    <string>--env-file</string>
+    <string>__ENV_FILE__</string>
+  </array>
+  <key>StartInterval</key>
+  <integer>__INTERVAL__</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>LowPriorityIO</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>__DATA_DIR__/sync.log</string>
+  <key>StandardErrorPath</key>
+  <string>__DATA_DIR__/sync.log</string>
+</dict>
+</plist>

@@ -1,0 +1,42 @@
+
+<rss version="2.0" xml:base="https://www.govinfo.gov" xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <channel>
+        <title>Bill Status - Batch notification on GovInfo</title>
+        <link>https://www.govinfo.gov/bulkdata/BILLSTATUS</link>
+        <description>New xml files available on the GovInfo bulk data repository for Congressional Bill Status. At the direction of the U.S. House of Representatives Appropriations Committee, in support of the Legislative Branch Bulk Data Task Force, the Government Publishing Office (GPO), the Library of Congress (LOC), the Clerk of the House, and the Secretary of the Senate are making Bill Status information in XML format available through the GPO’s Bulk Data repository starting with the 113th Congress. This feed will provide updated entries after the completion of an update job.
+ </description>
+        <language>en</language>
+        <image>
+            <url>https://www.govinfo.gov/sites/default/files/media/govinfo_eagle_homepage.png</url>
+            <title>Bill Status - Batch notification on GovInfo</title>
+            <link>https://www.govinfo.gov/bulkdata/BILLSTATUS</link>
+        </image>
+        <lastBuildDate>Sun, 08 Nov 2026 16:20:00 +0000</lastBuildDate>
+        <ttl>15</ttl>
+        <copyright>Title 17, Section 105, United States Code, provides that: Copyright protection under this title is not available for any work of the United States Government, but the United States Government is not precluded from receiving and holding copyrights transferred to it by assignment, bequest, or otherwise. For more information, see https://www.govinfo.gov/about/policies#copyright </copyright>
+        <item>
+            <guid isPermaLink="false">BILLSTATUS-2026-10-21T04:18:08Z</guid>
+            <title>BILLSTATUS batch update complete Wed, 21 Oct 2026 04:19:00 +0000</title>
+            <pubDate>Wed, 21 Oct 2026 04:19:00 +0000</pubDate>
+            <description>&lt;a href=https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr26.xml&gt;https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr26.xml&lt;/a&gt;&lt;br/&gt;&lt;a href=https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr10353.xml&gt;https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr10353.xml&lt;/a&gt;&lt;br/&gt;&lt;a href=https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr10355.xml&gt;https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr10355.xml&lt;/a&gt;&lt;br/&gt;&lt;a href=https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr10238.xml&gt;https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr10238.xml&lt;/a&gt;&lt;br/&gt;&lt;a href=https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6833.xml&gt;https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr6833.xml&lt;/a&gt;&lt;br/&gt;&lt;a href=https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr7683.xml&gt;https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr7683.xml&lt;/a&gt;&lt;br/&gt;&lt;a href=&gt;&lt;/a&gt;&lt;br/&gt;</description>
+        </item>
+<item>
+            <guid isPermaLink="false">BILLSTATUS-2026-11-08T08:25:41Z</guid>
+            <title>BILLSTATUS batch update complete Sun, 08 Nov 2026 08:26:00 +0000</title>
+            <pubDate>Sun, 08 Nov 2026 08:26:00 +0000</pubDate>
+            <description>&lt;a href=https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s3793.xml&gt;https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s3793.xml&lt;/a&gt;&lt;br/&gt;&lt;a href=&gt;&lt;/a&gt;&lt;br/&gt;</description>
+        </item>
+<item>
+            <guid isPermaLink="false">BILLSTATUS-2026-11-08T12:21:16Z</guid>
+            <title>BILLSTATUS batch update complete Sun, 08 Nov 2026 12:22:00 +0000</title>
+            <pubDate>Sun, 08 Nov 2026 12:22:00 +0000</pubDate>
+            <description>&lt;a href=&gt;&lt;/a&gt;&lt;br/&gt;</description>
+        </item>
+<item>
+            <guid isPermaLink="false">BILLSTATUS-2026-11-08T16:19:32Z</guid>
+            <title>BILLSTATUS batch update complete Sun, 08 Nov 2026 16:20:00 +0000</title>
+            <pubDate>Sun, 08 Nov 2026 16:20:00 +0000</pubDate>
+            <description>&lt;a href=&gt;&lt;/a&gt;&lt;br/&gt;</description>
+        </item>
+    </channel>
+</rss>

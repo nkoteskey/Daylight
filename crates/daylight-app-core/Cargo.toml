@@ -1,0 +1,50 @@
+[package]
+name        = "daylight-app-core"
+description = "The app core behind every Daylight shell (ADR-0008): one async handle that composes identity, storage, publishing, scoring, trust, accountability, intake and the x0x mesh into the commands the reader + reporter surface calls. No Tauri, no UI; the Tauri shell delegates every command here and the wire types live here so there is one definition."
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+repository.workspace   = true
+publish.workspace      = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+# Keep the identity wrapping key in the OS credential store (passthrough).
+os-keystore = ["daylight-identity/os-keystore"]
+# Real Autonomi storage backend (passthrough; heavy build).
+autonomi = ["daylight-storage/autonomi"]
+# Run x0xd in-process (passthrough; every app shell turns this on, ADR-0003).
+embedded = ["daylight-x0x/embedded"]
+
+[dependencies]
+daylight-protocol       = { workspace = true }
+daylight-identity       = { workspace = true }
+daylight-storage        = { workspace = true }
+daylight-publish        = { workspace = true }
+daylight-score          = { workspace = true }
+daylight-accountability = { workspace = true }
+daylight-x0x            = { workspace = true }
+daylight-trust          = { path = "../daylight-trust" }
+daylight-intake         = { path = "../daylight-intake" }
+daylight-c2pa           = { path = "../daylight-c2pa", features = ["publish", "accountability"] }
+daylight-verify         = { path = "../daylight-verify" }
+daylight-civic          = { path = "../daylight-civic" }
+chrono                  = { version = "0.4", default-features = false, features = ["clock"] }
+async-trait             = { workspace = true }
+reqwest                 = { workspace = true }
+serde                   = { workspace = true }
+serde_json              = { workspace = true }
+thiserror               = { workspace = true }
+log                     = { workspace = true }
+tokio                   = { workspace = true }
+base64                  = { workspace = true }
+hex                     = { workspace = true }
+zeroize                 = { workspace = true }
+getrandom               = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

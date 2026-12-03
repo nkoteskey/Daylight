@@ -1,0 +1,37 @@
+[package]
+name         = "daylight-c2pa"
+version.workspace      = true
+description  = "Daylight C2PA wrapper — read/verify capture provenance manifests for photos, video, signed audio. Used by daylight-ingest to validate evidence at publication time."
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+repository.workspace   = true
+publish.workspace      = true
+
+# Phase: D-3 (C2PA ingest pipeline) + §A11 verification adapter.
+# c2pa pinned to 0.85: the newest release that builds on current stable Rust
+# (0.91 needs rustc 1.96). Pure-Rust crypto, no OpenSSL, no network fetches.
+
+[lints]
+workspace = true
+
+[dependencies]
+daylight-verify   = { path = "../daylight-verify", default-features = false }
+thiserror         = { workspace = true }
+serde_json        = { workspace = true }
+c2pa              = { version = "=0.85.0", default-features = false, features = ["rust_native_crypto"] }
+daylight-publish        = { workspace = true, optional = true }
+daylight-score          = { workspace = true, optional = true }
+daylight-accountability = { workspace = true, optional = true }
+async-trait             = { workspace = true, optional = true }
+
+[features]
+default = []
+# Implement daylight_publish::C2paVerifier (score verification).
+publish = ["dep:daylight-publish", "dep:daylight-score", "dep:async-trait"]
+# Implement daylight_accountability::predicates::C2paCheck (forgery predicate).
+accountability = ["dep:daylight-accountability"]
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+tokio = { workspace = true }

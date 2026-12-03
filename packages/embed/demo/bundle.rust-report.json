@@ -1,0 +1,62 @@
+{
+  "root": "13dbf97cdfa359c48818aad3aada810d97d5667cdf1d2930fc94c90a206596d5",
+  "root_found": true,
+  "records": [
+    {
+      "index": 0,
+      "hash": "13dbf97cdfa359c48818aad3aada810d97d5667cdf1d2930fc94c90a206596d5",
+      "kind": "publication",
+      "signer": "44be0ab990c202369fa088b60c6c4b0f424d799f0d25628445ea0162ab0affd5",
+      "signature_valid": true
+    },
+    {
+      "index": 1,
+      "hash": "865f0a91016b375829d0953561b29e80a8fb4b361d91d4c6148d9d8da3baf2a5",
+      "kind": "publication",
+      "signer": "44be0ab990c202369fa088b60c6c4b0f424d799f0d25628445ea0162ab0affd5",
+      "signature_valid": true
+    },
+    {
+      "index": 2,
+      "hash": "87506c3781f6ffe15c5fa80e81c50d97f58b6c43166933cd463497bf2c5976f9",
+      "kind": "identity_document",
+      "signer": "44be0ab990c202369fa088b60c6c4b0f424d799f0d25628445ea0162ab0affd5",
+      "signature_valid": true
+    }
+  ],
+  "blobs_ok": 0,
+  "blobs_bad": [],
+  "problems": [],
+  "report": {
+    "signature_valid": true,
+    "body_words": 500,
+    "media": [],
+    "refs_total": 2,
+    "refs_resolved": 2,
+    "edits": [
+      {
+        "reason": "correction",
+        "link_intact": true
+      }
+    ],
+    "citations": [
+      {
+        "kind": "direct_primary",
+        "target_resolved": null,
+        "self_citation": false
+      }
+    ],
+    "identity": {
+      "reporter_layers": [],
+      "named_source_best": []
+    }
+  },
+  "score": {
+    "capture": 0,
+    "storage": 20,
+    "identity": 0,
+    "edits": 20,
+    "citations": 7
+  },
+  "ok": true
+}

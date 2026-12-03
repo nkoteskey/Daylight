@@ -1,0 +1,20 @@
+[package]
+name        = "daylight-protocol"
+description = "Daylight wire vocabulary: publication, attestation, identity and device records, RFC 8785 canonical encoding, content hashing, and the domain-separated signing input. Pure types — no I/O, no crypto, no async."
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+repository.workspace   = true
+publish.workspace      = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde      = { workspace = true }
+serde_json = { workspace = true }
+thiserror  = { workspace = true }
+blake3     = { workspace = true }
+hex        = { workspace = true }
+base64     = { workspace = true }

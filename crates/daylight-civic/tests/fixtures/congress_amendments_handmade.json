@@ -1,0 +1,25 @@
+{
+  "_comment": "HAND-AUTHORED from the published api.congress.gov /v3/bill/{congress}/{type}/{number}/amendments schema (the live endpoint was rate-limited from the build container on 2026-10-23). Amendment numbers are illustrative.",
+  "amendments": [
+    {
+      "congress": 119,
+      "description": "In the nature of a substitute.",
+      "latestAction": {"actionDate": "2025-07-01", "text": "Amendment SA 2360 agreed to in Senate by Yea-Nay Vote. 51 - 50. Record Vote Number: 376."},
+      "number": "2360",
+      "purpose": "In the nature of a substitute.",
+      "type": "SAMDT",
+      "updateDate": "2025-07-02",
+      "url": "https://api.congress.gov/v3/amendment/119/samdt/2360?format=json"
+    },
+    {
+      "congress": 119,
+      "latestAction": {"actionDate": "2025-06-30", "text": "Amendment SA 2359 proposed by Senator Thune for Senator Graham."},
+      "number": "2359",
+      "purpose": "To strike section 70302.",
+      "type": "SAMDT",
+      "updateDate": "2025-07-01",
+      "url": "https://api.congress.gov/v3/amendment/119/samdt/2359?format=json"
+    }
+  ],
+  "pagination": {"count": 2}
+}

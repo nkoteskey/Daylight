@@ -1,0 +1,63 @@
+/* Daylight Verify labels. Colors copied from Daylight's tokens.css:
+   one warm hue on deep navy, no traffic-light colors. Strength of
+   evidence reads as brightness, never as red/yellow/green. */
+
+.daylight-anchor { position: relative !important; }
+
+.daylight-chip {
+  position: absolute !important;
+  left: 8px !important;
+  bottom: 8px !important;
+  z-index: 2147483000 !important;
+  padding: 3px 8px !important;
+  border-radius: 2px !important;
+  font: 500 11px/1.4 "Source Sans 3", "Source Sans Pro", system-ui, sans-serif !important;
+  letter-spacing: 0.04em !important;
+  pointer-events: auto !important;
+  cursor: help !important;
+  border: 1px solid transparent !important;
+  box-shadow: 0 1px 3px rgba(10, 14, 26, 0.5) !important;
+}
+
+/* Strongest evidence: full sunrise. */
+.daylight-verified_origin {
+  background: #F4B860 !important;   /* --amber-bright */
+  color: #0A0E1A !important;         /* --bg-deep */
+}
+
+/* Declared AI: pre-dawn, with a dashed ember edge. */
+.daylight-declared_ai {
+  background: #0A0E1A !important;
+  color: #E8E4D9 !important;         /* --ink-cream */
+  border: 1px dashed #C77A28 !important; /* --amber-deep */
+}
+
+.daylight-mixed {
+  background: #161A26 !important;    /* --bg-elev */
+  color: #F4B860 !important;
+  border-color: #8A4A14 !important;  /* --amber-ember */
+}
+
+.daylight-unverified {
+  background: #161A26 !important;
+  color: #E8E4D9 !important;
+  border-color: #2A2F3C !important;  /* --rule */
+}
+
+/* Tampered or broken provenance: dim ember, dashed. */
+.daylight-broken {
+  background: #0A0E1A !important;
+  color: #9DA0AD !important;
+  border: 1px dashed #8A4A14 !important;
+}
+
+.daylight-unknown {
+  background: rgba(10, 14, 26, 0.7) !important;
+  color: #9DA0AD !important;         /* --ink-muted */
+}
+
+img.daylight-filtered {
+  filter: blur(24px) grayscale(0.6) !important;
+  transition: filter 200ms ease !important;
+}
+img.daylight-filtered:hover { filter: none !important; }
