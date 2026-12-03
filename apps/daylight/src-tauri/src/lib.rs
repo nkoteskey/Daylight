@@ -22,6 +22,11 @@
 //! disconnected, in case a `Resumed` event was itself missed.
 
 #![forbid(unsafe_code)]
+// The 20 s watchdog's future holds daylight-app-core futures that await
+// x0x 0.59's embedded daemon; proving it `Send` for `spawn` overflows rustc's
+// default depth of 128 in the iOS release build (same root cause as
+// daylight-x0x's limit). 512 leaves headroom.
+#![recursion_limit = "512"]
 
 pub mod commands;
 pub mod share;
