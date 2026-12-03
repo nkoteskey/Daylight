@@ -35,7 +35,7 @@ Format: `likelihood (L/M/H) × impact (L/M/H)`. Focus the top 5.
 
 Things we suspect but haven't verified. Worth a research spike.
 
-- Will major outlets adopt a third-party score visualization (sunrise) in their published article surfaces, or insist on rendering their own UI? Affects Pillar 1 reach.
+- Will major outlets adopt a third-party score visualization (the chain rule) in their published article surfaces, or insist on rendering their own UI? Affects Pillar 1 reach.
 - Does the C2PA ecosystem have enough hardware support (in-camera signing) by Year 1 for capture-provenance scores to be meaningfully high for breaking-news photo/video? Affects Pillar 1 floor.
 - Will Apple's App Review interpret PQC source channels as "encryption transport" (fine) or "communications service" (subject to additional scrutiny)? Affects iOS target risk.
 - Is x402 + USDC reader tipping with 0% platform fee actually attractive to readers in jurisdictions with hostile crypto regulation? Affects Pillar 3 funding model.
