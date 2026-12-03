@@ -15,13 +15,13 @@ Screenshots in this folder: `feed-desktop.png`, `feed-phone.png`, `article-deskt
 
 ---
 
-> **Status on `main`, 2026-11-08.** This review was first built on the branch `claude/gifted-carson-y1ogq7` (2026-10-31). That branch was never merged, and the reader plain-reading pass (PR #8, 2026-11-07) has since rewritten the same screens. **The `after-*.png` screenshots show that unmerged branch, not `main`.** The owner's choices from 2026-10-31 still stand: typography option B (Source Sans 3), the §2 navigation and the §4 Score explainer ("whatever is best UI and UX. Go for it").
+> **Status on `main`, 2026-11-08.** This review was first built on the branch `claude/gifted-carson-y1ogq7` (2026-10-31). That branch was never merged, and the reader plain-reading pass (2026-11-07) has since rewritten the same screens. **The `after-*.png` screenshots show that unmerged branch, not `main`.** The owner's choices from 2026-10-31 still stand: typography option B (Source Sans 3), the §2 navigation and the §4 Score explainer ("whatever is best UI and UX. Go for it").
 >
-> - **Done by PR #8:** most of the §3 wording (plain labels, "Technical details", ID words for four-word addresses).
+> - **Done by the plain-reading pass:** most of the §3 wording (plain labels, "Technical details", ID words for four-word addresses).
 > - **Still to build:** D1, §2 navigation, the Civic list, §5 Settings order, the §4 feed explainer line, and §7 typography.
-> - **To check once #8 is merged:** D2, D3, D4 and the masthead connection count.
+> - **To check after the plain-reading pass:** D2, D3, D4 and the masthead connection count.
 >
-> Issue #11 tracks each item.
+> These items were tracked in the project's earlier private issue tracker. That list closed on 2026-11-08 with every item done except the Civic list, which is still open.
 
 ## 1. Defects (fix without a design decision)
 
@@ -104,7 +104,7 @@ Settings is 2,974 px tall on desktop. It opens with cryptographic keys, so the r
 
 **Recommendation: B.** It shares the serif's design origin, so headline and text look like one newspaper rather than a newspaper with an app font. It reads as easily as Inter at article sizes. Both fonts are SIL OFL and can be self-hosted like the current ones (`apps/daylight/public/fonts/`).
 
-**Owner's choice, 2026-10-31: B.** On `main` the labels were already 12px or larger after PR #8, so that item needed no change.
+**Owner's choice, 2026-10-31: B.** On `main` the labels were already 12px or larger after the plain-reading pass, so that item needed no change.
 
 **Changes this would make:**
 - `--ff-body` → Source Sans 3; `--ff-sans` → Source Sans 3 (or Inter, for option A). Inter Tight is retired.

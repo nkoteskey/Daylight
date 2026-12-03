@@ -7,7 +7,7 @@
 The owner asked for this on 2026-11-07: the text "all blend[s] together" and
 "things are named so formally that it seems like it's not really human
 readable". It covers the reader readability pass (plain-reading) and Source
-plain words (PR #7).
+plain words.
 
 ## Rules
 
