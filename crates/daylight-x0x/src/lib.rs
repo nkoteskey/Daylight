@@ -36,6 +36,11 @@
 //! over gossip.
 
 #![forbid(unsafe_code)]
+// x0x 0.59's embedded server has async blocks deep enough that an optimised
+// (release) build overflows rustc's default query depth of 128 while computing
+// their layout (`x0x::server::routes::named_groups`). Debug builds don't hit it,
+// so CI passed; the iOS release build failed. 512 leaves headroom.
+#![recursion_limit = "512"]
 
 pub mod client;
 pub mod config;
