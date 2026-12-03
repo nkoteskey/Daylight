@@ -1,5 +1,5 @@
 [toolchain]
-# x0x 0.41 requires rustc >= 1.95 (its Cargo.toml `rust-version`). Pinned so
+# x0x 0.59 requires rustc >= 1.95.0 (its Cargo.toml `rust-version`). Pinned so
 # every contributor and CI runner compiles the same substrate.
 channel    = "1.95.0"
 components = ["rustfmt", "clippy"]
