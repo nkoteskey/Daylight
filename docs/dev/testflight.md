@@ -13,20 +13,29 @@ public name is chosen (ADR-0008/0009). The encryption flag stays `false`
 on the inventory in `docs/EXPORT_COMPLIANCE.md`; France stays off until
 counsel answers.
 
+State on 2026-12-04: both App Store Connect records exist. Each app has a
+"Founder" internal group and a "Public preview" external group with the
+public link turned on (reader build 8, Source build 6). Nothing has been
+submitted for Beta App Review. App availability by territory has never
+been set.
+
 On the Mac, in order:
 
-1. App Store Connect (web): create the app record for `press.daylight.app`.
-   Pricing and Availability: remove France.
-2. `scripts/testflight-upload.sh daylight` from this branch (it carries the
-   backup exclusion for the x0x keys, S-58).
-3. Install from TestFlight (internal group) on a physical iPhone and run
-   one background/resume cycle; read Settings → Diagnostics (flips S-8).
-   Check that the `x0x-daylight` folder is excluded from backup (S-58).
-4. TestFlight → External Testing: create a group, add the build, fill in
-   Test Information (what to test, contact, privacy policy URL), submit for
-   Beta App Review.
-5. Once approved: the group's Public Link (`testflight.apple.com/join/…`)
-   is the one to share.
+1. Merge this branch, then build the reader from `main` (it carries the
+   backup exclusion for the x0x keys, S-58). Build 8 predates it and must
+   not go to external testers.
+2. Install the new build from the internal group on a physical iPhone and
+   run one background/resume cycle; read Settings → Diagnostics (flips
+   S-8). Check that the `x0x-daylight` folder is excluded from backup (S-58).
+3. App Store Connect: Pricing and Availability, leave France out. Apple's
+   help does not say whether this also limits public-link TestFlight
+   testers; treat it as unconfirmed.
+4. Reader "Public preview" group: swap build 8 for the new build, fill in
+   Test Information (what to test, review contact, feedback email, privacy
+   policy URL) and submit for Beta App Review. Do not submit Source's
+   group; turn its public link off until Source is ready.
+5. Once approved: the reader group's Public Link
+   (`testflight.apple.com/join/…`) is the one to share.
 
 ## One-time setup
 
