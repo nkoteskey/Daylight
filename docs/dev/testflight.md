@@ -5,6 +5,29 @@ Two apps, two App Store Connect records, one script:
 earlier project's TestFlight lane, with the same key layout and its own env
 file so the two projects never share state.
 
+## Public link: the reader first (owner decision, 2026-12-04)
+
+Only the Daylight reader gets an external tester group and a public link.
+Daylight Source stays internal-only until its scanner (S-27) works and its
+public name is chosen (ADR-0008/0009). The encryption flag stays `false`
+on the inventory in `docs/EXPORT_COMPLIANCE.md`; France stays off until
+counsel answers.
+
+On the Mac, in order:
+
+1. App Store Connect (web): create the app record for `press.daylight.app`.
+   Pricing and Availability: remove France.
+2. `scripts/testflight-upload.sh daylight` from this branch (it carries the
+   backup exclusion for the x0x keys, S-58).
+3. Install from TestFlight (internal group) on a physical iPhone and run
+   one background/resume cycle; read Settings → Diagnostics (flips S-8).
+   Check that the `x0x-daylight` folder is excluded from backup (S-58).
+4. TestFlight → External Testing: create a group, add the build, fill in
+   Test Information (what to test, contact, privacy policy URL), submit for
+   Beta App Review.
+5. Once approved: the group's Public Link (`testflight.apple.com/join/…`)
+   is the one to share.
+
 ## One-time setup
 
 - [ ] ASC app records: `press.daylight.app` (Daylight) and

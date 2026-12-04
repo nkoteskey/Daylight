@@ -36,6 +36,12 @@ Everything is either a standards-body algorithm (NIST FIPS, IETF RFC) or an open
 4. **Daylight specifically:** its app is marketed on encryption to journalists and sources. The same `false` is defensible on algorithm grounds, but the marketing posture makes it the app most likely to draw a compliance question; recommend the inventory be published in the Daylight repo (ADR or `docs/`) so the answer is on the record before the first external tester.
 5. **Process:** the flag is set per build in `tauri.ios.conf.json` / `gen/apple/project.yml`. Add a one-line pointer to this memo next to each so the next engineer sees it is a decision, not a default.
 
+## Owner decision (2026-12-04)
+- **Keep `ITSAppUsesNonExemptEncryption = false`** for both apps, on the algorithm inventory above (recommendation 1). The pointer comment beside the flag in each `gen/apple/project.yml` names this memo.
+- **France stays off** (App Store Connect availability by territory, and no French external testers) until counsel answers the ANSSI question.
+- **Only the reader goes to external TestFlight** for now. Daylight Source stays internal until its scanner (S-27) and its public name (ADR-0008/0009) are settled.
+- The counsel questions below stay open; an answer that overrules recommendation 1 flips the flag and is recorded here.
+
 ## What counsel must answer
 - Is a NIST FIPS standard a "duly recognized international standards body" adoption for Apple's purposes? (NIST is national; the algorithms are also in ISO/IEC drafts and IETF work — cite if needed.)
 - Does the founder's direct DMG/TestFlight distribution create an EAR filing duty independent of Apple?
