@@ -56,7 +56,7 @@ export function Settings() {
         <p>
           {identity
             ? "What your feed shows stays on this device and is never shared. Your signing key signs everything you publish."
-            : "Nothing about you is stored. If you want to write, set up publishing below. Otherwise, just read."}
+            : "You have no account here. Your follows and filters stay on this device. To fetch stories, the app joins the Daylight network with a network key of its own, kept on this device; other computers on the network can see this device's address, as websites do. If you want to write, set up publishing below. Otherwise, just read."}
         </p>
       </div>
 
